@@ -150,7 +150,7 @@ function StatusIcon({
     case "delivered":
       return <CheckCheck className="h-3 w-3 text-muted-foreground" />;
     case "read":
-      return <CheckCheck className="h-3 w-3 text-blue-400" />;
+      return <CheckCheck className="h-3.5 w-3.5 text-primary dark:text-sky-400" />;
     case "failed":
       return (
         <span className="inline-flex" title={title ?? undefined}>
@@ -166,16 +166,14 @@ function MessageContent({
   message,
   template,
   t,
-  isAgent,
   onOpenMedia,
 }: {
   message: Message;
   template: MessageTemplate | null;
   t: ReturnType<typeof useTranslations>;
-  /** Outbound bubbles sit on the primary fill — badges must invert. */
-  isAgent: boolean;
   onOpenMedia?: (messageId: string) => void;
 }) {
+  const isAgent = false;
   // Passed to the media bubbles as a no-arg callback; `undefined` when the
   // parent wired up no viewer, which is what makes them non-clickable.
   const openMedia = onOpenMedia ? () => onOpenMedia(message.id) : undefined;
@@ -397,55 +395,38 @@ export function MessageBubble({
     >
       <div
         className={cn(
-          "relative rounded-2xl px-3 py-2",
+          "relative rounded-[16px] px-3.5 py-2.5 shadow-xs",
           isAgent
-            ? "rounded-br-md bg-primary text-primary-foreground"
-            : "rounded-bl-md bg-muted text-foreground",
+            ? "rounded-br-sm border border-[#cfe2ff] bg-[#ebf4ff] text-[#0f2942] dark:border-primary/40 dark:bg-primary/20 dark:text-foreground"
+            : "rounded-bl-sm border border-border bg-card text-foreground",
         )}
       >
+        {message.ai_generated && (
+          <div className="mb-1 inline-flex items-center gap-1 text-[11px] font-semibold text-[#0179ff] dark:text-sky-300">
+            <Sparkles className="h-3 w-3" />
+            <span>{t("aiPilot")}</span>
+          </div>
+        )}
         {reply && (
           <ReplyQuote
             authorLabel={reply.authorLabel}
             preview={reply.preview}
-            onPrimary={isAgent}
+            onPrimary={false}
           />
         )}
         <MessageContent
           message={message}
           template={template}
           t={t}
-          isAgent={isAgent}
           onOpenMedia={onOpenMedia}
         />
         <div
           className={cn(
-            "mt-1 flex items-center gap-1",
+            "mt-1 flex items-center gap-1.5",
             isAgent ? "justify-end" : "justify-start",
           )}
         >
-          {/* AI badge — only on replies the auto-reply bot generated
-              (always outbound, so it sits on the primary fill). Lets
-              agents tell an AI reply from their own / a Flow's at a
-              glance. */}
-          {message.ai_generated && (
-            <span
-              className="inline-flex items-center gap-0.5 rounded-full bg-primary-foreground/20 px-1.5 py-px text-[9px] font-semibold uppercase leading-none tracking-wide text-primary-foreground"
-              title={t("aiBadgeTitle")}
-            >
-              <Sparkles className="h-2.5 w-2.5" />
-              {t("aiBadge")}
-            </span>
-          )}
-          <span
-            className={cn(
-              "text-[10px]",
-              // Outbound bubbles sit on the primary fill, so the
-              // timestamp must read against that (not the neutral
-              // foreground) — otherwise it goes low-contrast in light
-              // mode. Inbound bubbles use the muted surface.
-              isAgent ? "text-primary-foreground/70" : "text-muted-foreground",
-            )}
-          >
+          <span className="text-[10px] text-muted-foreground tabular-nums">
             {time}
           </span>
           {isAgent && <StatusIcon status={message.status} title={failure} />}

@@ -29,6 +29,11 @@ import { OverviewHeader } from '@/components/dashboard/overview-header'
 import { PipelineCard } from '@/components/dashboard/pipeline-card'
 import { ReplyQueueCard } from '@/components/dashboard/reply-queue-card'
 import { SetupChecklist } from '@/components/dashboard/setup-checklist'
+import {
+  ZenaiwaHomeBentoTop,
+  ZenaiwaLearnCard,
+  ZenaiwaQuickActions,
+} from '@/components/dashboard/zenaiwa-home-bento'
 import { TeamCard } from '@/components/dashboard/team-card'
 
 const POLL_MS = 60_000
@@ -142,7 +147,7 @@ function DashboardPageInner() {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="mx-auto max-w-[1280px] space-y-6">
       <OverviewHeader
         data={data}
         now={now}
@@ -151,9 +156,24 @@ function DashboardPageInner() {
         onRangeChange={handleRangeChange}
       />
 
-      {data && needsSetup(data.setup) ? (
-        <SetupChecklist setup={data.setup} />
-      ) : (
+      <ZenaiwaHomeBentoTop
+        data={data}
+        onlineCount={onlineCount}
+        currency={defaultCurrency}
+      />
+
+      <ZenaiwaQuickActions />
+
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <SetupChecklist setup={data?.setup ?? null} />
+        </div>
+        <div className="lg:col-span-5">
+          <ZenaiwaLearnCard />
+        </div>
+      </div>
+
+      {data && !needsSetup(data.setup) ? (
         <>
           <AttentionRow data={data} now={now} onlineCount={onlineCount} />
           <KpiRow data={data} currency={defaultCurrency} />
@@ -173,7 +193,7 @@ function DashboardPageInner() {
 
           <ActivityFeed items={activity} loading={activityLoading} />
         </>
-      )}
+      ) : null}
     </div>
   )
 }

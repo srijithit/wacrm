@@ -52,9 +52,8 @@ export function SettingsRail({
     <nav
       aria-label={t('sectionsNav')}
       className={cn(
-        'flex gap-1 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
-        'border-b border-border',
-        'lg:sticky lg:top-0 lg:flex-col lg:overflow-visible lg:border-b-0 lg:pb-0',
+        'flex gap-1.5 overflow-x-auto rounded-[18px] border border-border bg-card p-2 shadow-xs [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+        'lg:sticky lg:top-4 lg:flex-col lg:overflow-visible lg:p-3',
       )}
     >
       {RAIL_GROUPS.map(({ label, group }) => {
@@ -67,7 +66,7 @@ export function SettingsRail({
             className="flex shrink-0 gap-1 lg:flex-col lg:gap-0.5"
           >
             {label ? (
-              <div className="hidden px-3 pt-3.5 pb-1.5 text-[11px] font-semibold tracking-[0.09em] text-muted-foreground uppercase lg:block">
+              <div className="hidden px-3 pt-3.5 pb-1.5 text-[10px] font-bold tracking-[0.09em] text-muted-foreground uppercase lg:block">
                 {t(`groups.${group}`)}
               </div>
             ) : null}
@@ -83,11 +82,11 @@ export function SettingsRail({
                   onClick={() => onSelect(s)}
                   aria-current={isActive ? 'page' : undefined}
                   className={cn(
-                    'flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-medium whitespace-nowrap transition-colors',
-                    'lg:w-full',
+                    'flex shrink-0 items-center gap-2.5 rounded-full px-3.5 py-2 text-left text-xs font-semibold whitespace-nowrap transition-colors',
+                    'lg:w-full lg:rounded-[12px] lg:px-3 lg:text-sm',
                     isActive
-                      ? 'bg-primary-soft text-primary'
-                      : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+                      ? 'border border-[#bde5dd] bg-accent text-primary dark:border-primary/40'
+                      : 'border border-transparent text-muted-foreground hover:bg-muted/60 hover:text-foreground',
                   )}
                 >
                   <Icon className="size-4 shrink-0" />

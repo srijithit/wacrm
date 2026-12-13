@@ -77,56 +77,51 @@ function LoginPageInner() {
 
   return (
     <div className="flex min-h-screen w-full flex-col bg-background lg:flex-row">
-      {/* Left Column: Premium SaaS Hero & Feature Showcase */}
-      <div className="relative hidden w-full flex-col justify-between overflow-hidden border-r border-purple-500/10 bg-gradient-to-br from-[#0c0414] via-[#15062b] to-[#260e42] p-8 text-white lg:flex lg:w-1/2 xl:w-[50%] xl:p-12 2xl:p-16">
+      {/* Left Column: ZenAiWa SaaS Hero & Feature Showcase */}
+      <div className="relative hidden w-full flex-col justify-between overflow-hidden border-r border-border bg-gradient-to-br from-[#042e2a] via-[#074c45] to-[#0b6b61] p-8 text-white lg:flex lg:w-1/2 xl:w-[50%] xl:p-12 2xl:p-16">
         {/* Ambient Gradient Glows */}
-        <div className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-purple-600/20 blur-[120px]" />
-        <div className="pointer-events-none absolute -bottom-32 -right-32 h-[500px] w-[500px] rounded-full bg-indigo-600/15 blur-[140px]" />
-        <div className="pointer-events-none absolute left-1/3 top-1/2 h-64 w-64 rounded-full bg-fuchsia-600/10 blur-[100px]" />
+        <div className="pointer-events-none absolute -left-24 -top-24 h-96 w-96 rounded-full bg-[#14b8a6]/25 blur-[120px]" />
+        <div className="pointer-events-none absolute -bottom-32 -right-32 h-[500px] w-[500px] rounded-full bg-[#0179ff]/20 blur-[140px]" />
+        <div className="pointer-events-none absolute left-1/3 top-1/2 h-64 w-64 rounded-full bg-emerald-400/15 blur-[100px]" />
 
         {/* Subtle grid background texture */}
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:36px_36px]" />
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#ffffff07_1px,transparent_1px),linear-gradient(to_bottom,#ffffff07_1px,transparent_1px)] bg-[size:36px_36px]" />
 
         {/* Top Header: Brand & Identity */}
-        <div className="relative z-10 flex items-center gap-3">
-          <div className="flex size-11 items-center justify-center overflow-hidden rounded-xl border border-purple-500/30 bg-[#080214] p-1.5 shadow-lg shadow-purple-950/50 ring-1 ring-white/10">
+        <div className="relative z-10 flex items-center gap-3.5">
+          <div className="flex items-center justify-center rounded-[14px] border border-white/20 bg-white px-3.5 py-2 shadow-lg">
             <Image
-              src="/logo-mark.png"
-              alt="Royaal CRM"
-              width={40}
-              height={40}
-              className="size-full object-contain"
+              src="/zenaiwa-logo.png"
+              alt="ZenAiWa"
+              width={112}
+              height={28}
+              className="h-6 w-auto object-contain"
               priority
             />
           </div>
-          <div className="flex flex-col">
-            <span className="text-xl font-bold tracking-tight text-white">
-              Royaal CRM
-            </span>
-            <span className="font-mono text-[9.5px] font-semibold uppercase tracking-wider text-purple-300/80">
-              AI WHATSAPP MARKETING &amp; COMMERCIAL AUTOMATION
-            </span>
-          </div>
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-100/85">
+            AI WHATSAPP AUTOMATION &amp; CRM
+          </span>
         </div>
 
         {/* Center Section: Hero Copy & Feature Cards */}
         <div className="relative z-10 my-auto py-8">
           {/* Pill Badge */}
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-purple-500/30 bg-purple-500/15 px-3.5 py-1.5 text-xs font-medium text-purple-200 shadow-sm backdrop-blur-md">
-            <Sparkles className="size-3.5 text-purple-300" />
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-300/30 bg-emerald-400/15 px-3.5 py-1.5 text-xs font-medium text-emerald-100 shadow-sm backdrop-blur-md">
+            <Sparkles className="size-3.5 text-emerald-200" />
             <span>{t("platformBadge")}</span>
           </div>
 
           {/* Hero Headline */}
           <h1 className="text-4xl font-extrabold leading-[1.12] tracking-tight text-white xl:text-5xl">
             {t("heroTitle1")}{" "}
-            <span className="block bg-gradient-to-r from-purple-300 via-pink-300 to-indigo-300 bg-clip-text text-transparent">
+            <span className="block bg-gradient-to-r from-[#5ef2d8] via-[#a7f3d0] to-[#93c5fd] bg-clip-text text-transparent">
               {t("heroTitle2")}
             </span>
           </h1>
 
           {/* Subtitle */}
-          <p className="mt-4 max-w-lg text-sm leading-relaxed text-purple-200/70 xl:text-base">
+          <p className="mt-4 max-w-lg text-sm leading-relaxed text-emerald-50/80 xl:text-base">
             {t("heroSubtitle")}
           </p>
 
@@ -134,47 +129,47 @@ function LoginPageInner() {
           <div className="mt-8 flex flex-col gap-3">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {/* Card 1: 24/7 AI Concierge */}
-              <div className="group rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-md transition-all hover:border-purple-500/30 hover:bg-white/[0.07]">
+              <div className="group rounded-2xl border border-white/15 bg-white/[0.06] p-4 backdrop-blur-md transition-all hover:border-emerald-300/40 hover:bg-white/[0.1]">
                 <div className="flex items-center gap-2">
-                  <div className="flex size-7 items-center justify-center rounded-lg bg-purple-500/20 text-purple-300">
+                  <div className="flex size-7 items-center justify-center rounded-lg bg-emerald-400/20 text-emerald-200">
                     <Bot className="size-4" />
                   </div>
                   <h3 className="text-xs font-semibold text-white xl:text-sm">
                     {t("featureAiTitle")}
                   </h3>
                 </div>
-                <p className="mt-1.5 text-[11px] leading-relaxed text-purple-200/60 xl:text-xs">
+                <p className="mt-1.5 text-[11px] leading-relaxed text-emerald-50/75 xl:text-xs">
                   {t("featureAiDesc")}
                 </p>
               </div>
 
               {/* Card 2: 1-Click Meta Signup */}
-              <div className="group rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-md transition-all hover:border-purple-500/30 hover:bg-white/[0.07]">
+              <div className="group rounded-2xl border border-white/15 bg-white/[0.06] p-4 backdrop-blur-md transition-all hover:border-emerald-300/40 hover:bg-white/[0.1]">
                 <div className="flex items-center gap-2">
-                  <div className="flex size-7 items-center justify-center rounded-lg bg-purple-500/20 text-purple-300">
+                  <div className="flex size-7 items-center justify-center rounded-lg bg-sky-400/20 text-sky-200">
                     <Zap className="size-4" />
                   </div>
                   <h3 className="text-xs font-semibold text-white xl:text-sm">
                     {t("featureMetaTitle")}
                   </h3>
                 </div>
-                <p className="mt-1.5 text-[11px] leading-relaxed text-purple-200/60 xl:text-xs">
+                <p className="mt-1.5 text-[11px] leading-relaxed text-emerald-50/75 xl:text-xs">
                   {t("featureMetaDesc")}
                 </p>
               </div>
             </div>
 
             {/* Card 3: Enterprise WhatsApp Cloud API Suite */}
-            <div className="group rounded-2xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-md transition-all hover:border-purple-500/30 hover:bg-white/[0.07]">
+            <div className="group rounded-2xl border border-white/15 bg-white/[0.06] p-4 backdrop-blur-md transition-all hover:border-emerald-300/40 hover:bg-white/[0.1]">
               <div className="flex items-center gap-2">
-                <div className="flex size-7 items-center justify-center rounded-lg bg-purple-500/20 text-purple-300">
+                <div className="flex size-7 items-center justify-center rounded-lg bg-emerald-400/20 text-emerald-200">
                   <Layers className="size-4" />
                 </div>
                 <h3 className="text-xs font-semibold text-white xl:text-sm">
                   {t("featureSuiteTitle")}
                 </h3>
               </div>
-              <p className="mt-1.5 text-[11px] leading-relaxed text-purple-200/60 xl:text-xs">
+              <p className="mt-1.5 text-[11px] leading-relaxed text-emerald-50/75 xl:text-xs">
                 {t("featureSuiteDesc")}
               </p>
             </div>
@@ -182,12 +177,12 @@ function LoginPageInner() {
         </div>
 
         {/* Bottom Footer: Trust & Version */}
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4 text-xs">
-          <div className="flex items-center gap-2 font-medium text-purple-300/70">
-            <ShieldCheck className="size-4 text-purple-400" />
+        <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-4 text-xs">
+          <div className="flex items-center gap-2 font-medium text-emerald-100/80">
+            <ShieldCheck className="size-4 text-emerald-200" />
             <span>{t("certified")}</span>
           </div>
-          <div className="font-mono text-purple-400/50">
+          <div className="font-mono text-emerald-100/60">
             {t("version")}
           </div>
         </div>
@@ -198,23 +193,15 @@ function LoginPageInner() {
         <div className="w-full max-w-md space-y-7">
           {/* Mobile-Only Logo Header */}
           <div className="flex items-center gap-3 lg:hidden">
-            <div className="flex size-11 items-center justify-center overflow-hidden rounded-xl border border-purple-500/30 bg-[#080214] p-1.5 shadow-md shadow-purple-950/30">
+            <div className="flex items-center justify-center rounded-[12px] border border-border bg-white px-3 py-1.5 shadow-xs">
               <Image
-                src="/logo-mark.png"
-                alt="Royaal CRM"
-                width={40}
-                height={40}
-                className="size-full object-contain"
+                src="/zenaiwa-logo.png"
+                alt="ZenAiWa"
+                width={96}
+                height={24}
+                className="h-5 w-auto object-contain"
                 priority
               />
-            </div>
-            <div>
-              <span className="text-lg font-bold text-foreground">
-                Royaal CRM
-              </span>
-              <p className="font-mono text-[9px] font-semibold uppercase text-muted-foreground">
-                Commercial WhatsApp CRM
-              </p>
             </div>
           </div>
 
@@ -257,7 +244,7 @@ function LoginPageInner() {
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   autoComplete="username"
-                  className="h-11 rounded-xl border-border bg-muted/30 pl-10 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-purple-600 focus-visible:ring-2 focus-visible:ring-purple-600/30"
+                  className="h-11 rounded-[12px] border-border bg-card pl-10 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25"
                 />
               </div>
             </div>
@@ -270,7 +257,7 @@ function LoginPageInner() {
                 </Label>
                 <Link
                   href="/forgot-password"
-                  className="text-xs font-medium text-purple-600 transition-colors hover:text-purple-500 dark:text-purple-400"
+                  className="text-xs font-medium text-primary transition-colors hover:underline"
                 >
                   {t("forgotPassword")}
                 </Link>
@@ -285,7 +272,7 @@ function LoginPageInner() {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   autoComplete="current-password"
-                  className="h-11 rounded-xl border-border bg-muted/30 pl-10 pr-10 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-purple-600 focus-visible:ring-2 focus-visible:ring-purple-600/30"
+                  className="h-11 rounded-[12px] border-border bg-card pl-10 pr-10 text-sm text-foreground placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/25"
                 />
                 <button
                   type="button"
@@ -308,7 +295,7 @@ function LoginPageInner() {
                 id="remember-me"
                 checked={rememberMe}
                 onCheckedChange={(val) => setRememberMe(Boolean(val))}
-                className="rounded border-border data-[checked]:border-purple-600 data-[checked]:bg-purple-600"
+                className="rounded border-border data-[checked]:border-primary data-[checked]:bg-primary"
               />
               <label
                 htmlFor="remember-me"
@@ -322,7 +309,7 @@ function LoginPageInner() {
             <Button
               type="submit"
               disabled={loading}
-              className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-600 font-semibold text-white shadow-md shadow-purple-600/25 transition-all hover:from-purple-500 hover:to-indigo-500 hover:shadow-lg hover:shadow-purple-600/35 disabled:opacity-50 sm:h-12"
+              className="mt-3 flex h-11 w-full items-center justify-center gap-2 rounded-[12px] bg-gradient-to-r from-[#0d7a6f] via-[#0a655c] to-[#0179ff] font-semibold text-white shadow-md shadow-primary/20 transition-all hover:opacity-95 hover:shadow-lg disabled:opacity-50 sm:h-12"
             >
               {loading ? (
                 <>

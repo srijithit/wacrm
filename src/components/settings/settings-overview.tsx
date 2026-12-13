@@ -16,6 +16,7 @@ import { cn } from '@/lib/utils';
 import { SECTION_META, type SettingsSection } from './settings-sections';
 import { SettingsChip, StatusDot } from './settings-chip';
 import { ROLE_META } from './role-meta';
+import { SupportAccessCard } from './support-access-card';
 
 interface OverviewCounts {
   members: number | null;
@@ -221,7 +222,7 @@ export function SettingsOverview({
   return (
     <section className="animate-in fade-in-50 duration-200">
       {/* Identity */}
-      <Card className="flex-row items-center gap-4 px-5 py-5">
+      <Card className="flex-row items-center gap-4 rounded-[20px] px-5 py-5 shadow-xs">
         <Avatar size="lg" className="size-14">
           {profile?.avatar_url ? (
             <AvatarImage src={profile.avatar_url} alt={displayName} />
@@ -269,11 +270,11 @@ export function SettingsOverview({
               type="button"
               onClick={() => onSelect(section)}
               className={cn(
-                'group flex items-start gap-3.5 rounded-xl border border-border bg-card p-4 text-left transition-colors',
-                'hover:border-primary-soft-2 hover:bg-card-2',
+                'group flex items-start gap-3.5 rounded-[18px] border border-border bg-card p-4 text-left shadow-xs transition-colors',
+                'hover:border-[#bde5dd] hover:bg-accent/25',
               )}
             >
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-[12px] bg-accent text-primary">
                 <Icon className="size-4" />
               </span>
               <span className="min-w-0 flex-1">
@@ -295,6 +296,8 @@ export function SettingsOverview({
           );
         })}
       </div>
+
+      <SupportAccessCard />
     </section>
   );
 }

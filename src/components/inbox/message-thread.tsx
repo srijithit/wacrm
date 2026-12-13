@@ -169,7 +169,7 @@ const STATUS_OPTIONS: { label: string; value: ConversationStatus; color: string 
  * if we ever switch the asset, both spots update together.
  */
 const DOODLE_BG_CLASSES =
-  "bg-background bg-[url('/inbox-doodle.svg')] bg-repeat";
+  "bg-[#fbfdfd] bg-[url('/inbox-doodle.svg')] bg-repeat dark:bg-background";
 
 export function MessageThread({
   conversation,
@@ -1026,7 +1026,7 @@ export function MessageThread({
               <ArrowLeft className="h-5 w-5" />
             </button>
           )}
-          <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-muted text-sm font-medium text-foreground">
+          <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-accent text-sm font-semibold text-primary">
             {displayName.charAt(0).toUpperCase()}
           </div>
           <div className="min-w-0">
@@ -1040,8 +1040,10 @@ export function MessageThread({
           <Badge
             variant="outline"
             className={cn(
-              "ml-1 hidden gap-1 border-border text-[10px] sm:inline-flex sm:ml-2",
-              sessionInfo.expired ? "text-red-400" : "text-primary"
+              "ml-1 hidden gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold sm:inline-flex sm:ml-2",
+              sessionInfo.expired
+                ? "border-destructive/30 bg-destructive/10 text-destructive"
+                : "border-[#bde5dd] bg-accent text-primary dark:border-primary/40"
             )}
           >
             <Clock className="h-3 w-3" />
@@ -1102,7 +1104,7 @@ export function MessageThread({
           {/* Status dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger className={cn(
-                  "inline-flex items-center justify-center h-7 gap-1 px-2 text-xs rounded-md hover:bg-muted",
+                  "inline-flex h-8 items-center justify-center gap-1 rounded-full border border-border bg-background/80 px-3 text-xs font-medium hover:bg-muted",
                   currentStatus?.color ?? "text-muted-foreground"
                 )}>
                 {currentStatus ? t(`status${currentStatus.label}`) : t("status")}
@@ -1128,8 +1130,8 @@ export function MessageThread({
           <DropdownMenu>
             <DropdownMenuTrigger
               className={cn(
-                "inline-flex items-center justify-center h-7 gap-1 px-2 text-xs rounded-md hover:bg-muted",
-                assignedAgentId ? "text-primary" : "text-muted-foreground"
+                "inline-flex h-8 items-center justify-center gap-1.5 rounded-full border border-border bg-background/80 px-3 text-xs font-medium hover:bg-muted",
+                assignedAgentId ? "border-[#bde5dd] bg-accent text-primary dark:border-primary/40" : "text-muted-foreground"
               )}
             >
               <UserPlus className="h-3 w-3" />
@@ -1222,7 +1224,7 @@ export function MessageThread({
               <div key={group.date}>
                 {/* Date separator */}
                 <div className="mb-4 flex items-center justify-center">
-                  <span className="rounded-full bg-muted px-3 py-1 text-[10px] font-medium text-muted-foreground">
+                  <span className="rounded-full border border-border bg-card px-3 py-1 text-[11px] font-medium text-muted-foreground shadow-xs">
                     {formatDateSeparator(group.date, t)}
                   </span>
                 </div>

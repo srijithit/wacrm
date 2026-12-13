@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { Loader2, Sparkles, CheckCircle2, Trash2, Eye, EyeOff } from 'lucide-react';
+import { Loader2, Sparkles, CheckCircle2, Trash2, Eye, EyeOff, ShieldCheck, RotateCcw, KeyRound, Sliders } from 'lucide-react';
 import { useAuth } from '@/hooks/use-auth';
 import { canEditSettings } from '@/lib/auth/roles';
 import { Button } from '@/components/ui/button';
@@ -32,6 +32,7 @@ import type { AccountMember } from '@/types';
 import { fetchAccountMembers, memberLabel } from '@/lib/account/members';
 import { useTranslations } from 'next-intl';
 import { invalidateAiAccountStatus } from '@/lib/ai/account-status-cache';
+import { cn } from '@/lib/utils';
 
 const MASKED_KEY = '••••••••••••••••';
 
@@ -56,6 +57,7 @@ export function AiConfig() {
   const { accountId, accountRole, profileLoading } = useAuth();
   const canEdit = accountRole ? canEditSettings(accountRole) : false;
   const t = useTranslations('Settings.aiConfig');
+  const tZen = useTranslations('Agents.zenaiwa');
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -261,85 +263,138 @@ export function AiConfig() {
 
   const disabled = !canEdit || saving;
 
+  const providerCards: Array<{
+    id: AiProvider;
+    name: string;
+    badge: string;
+    badgeClass: string;
+  }> = [
+    {
+      id: 'gemini',
+      name: PROVIDER_LABEL.gemini,
+      badge: tZen('providerTags.gemini'),
+      badgeClass: 'border-[#bde5dd] bg-accent text-primary dark:border-primary/40',
+    },
+    {
+      id: 'openai',
+      name: PROVIDER_LABEL.openai,
+      badge: tZen('providerTags.openai'),
+      badgeClass: 'border-[#cfe2ff] bg-[#e8f2ff] text-[#0179ff] dark:border-sky-800 dark:bg-sky-950/60 dark:text-sky-300',
+    },
+    {
+      id: 'anthropic',
+      name: PROVIDER_LABEL.anthropic,
+      badge: tZen('providerTags.anthropic'),
+      badgeClass: 'border-indigo-200 bg-[#eef2ff] text-[#4f46e5] dark:border-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300',
+    },
+    {
+      id: 'openai_compatible',
+      name: t('providerOpenAiCompatible'),
+      badge: tZen('providerTags.openai_compatible'),
+      badgeClass: 'border-border bg-muted text-muted-foreground',
+    },
+  ];
+
+  const presets = [
+    { id: 'concierge', label: tZen('presets.concierge.label'), prompt: tZen('presets.concierge.prompt') },
+    { id: 'support', label: tZen('presets.support.label'), prompt: tZen('presets.support.prompt') },
+    { id: 'booking', label: tZen('presets.booking.label'), prompt: tZen('presets.booking.prompt') },
+    { id: 'lab', label: tZen('presets.lab.label'), prompt: tZen('presets.lab.prompt') },
+  ];
+
   return (
-    <div>
-      <SettingsPanelHead
-        title={t('title')}
-        description={t('description')}
-      />
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+              {tZen('studioTitle')}
+            </h2>
+            <span className="inline-flex items-center rounded-full border border-[#bde5dd] bg-accent px-2.5 py-0.5 text-[11px] font-semibold text-primary dark:border-primary/40">
+              {tZen('studioBadge')}
+            </span>
+          </div>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {tZen('studioDesc')}
+          </p>
+        </div>
+        <div className="sr-only">
+          <SettingsPanelHead title={t('title')} description={t('description')} />
+        </div>
+      </div>
 
       {!canEdit && (
-        <p className="mb-4 rounded-md border border-border bg-muted/40 px-3 py-2 text-sm text-muted-foreground">
+        <p className="rounded-[14px] border border-border bg-muted/40 px-4 py-2.5 text-sm text-muted-foreground">
           {t('adminOnlyConfig')}
         </p>
       )}
 
       <div className="space-y-6">
-        <Card>
+        <Card className="rounded-[20px] border-border shadow-xs">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
-              <Sparkles className="h-4 w-4 text-primary" /> {t('providerAndKey')}
-            </CardTitle>
-            <CardDescription>
-              {t('encryptionNotice')}
-            </CardDescription>
+            <div className="flex items-center gap-3">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-accent text-primary">
+                <KeyRound className="size-4" />
+              </span>
+              <div>
+                <CardTitle className="flex items-center gap-2 text-base font-bold">
+                  {t('providerAndKey')}
+                </CardTitle>
+                <CardDescription>
+                  {t('encryptionNotice')}
+                </CardDescription>
+              </div>
+            </div>
           </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2">
-                <Label>{t('provider')}</Label>
-                <Select
-                  value={provider}
-                  onValueChange={(v) => handleProviderChange(v as AiProvider)}
-                  disabled={disabled}
-                >
-                  <SelectTrigger>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="openai">{PROVIDER_LABEL.openai}</SelectItem>
-                    <SelectItem value="anthropic">
-                      {PROVIDER_LABEL.anthropic}
-                    </SelectItem>
-                    <SelectItem value="gemini">{PROVIDER_LABEL.gemini}</SelectItem>
-                    <SelectItem value="openai_compatible">
-                      {t('providerOpenAiCompatible')}
-                    </SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="ai-model">{t('model')}</Label>
-                <Input
-                  id="ai-model"
-                  value={model}
-                  onChange={(e) => setModel(e.target.value)}
-                  placeholder={AI_PROVIDER_DEFAULT_MODEL[provider]}
-                  disabled={disabled}
-                />
-              </div>
-
-              {provider === 'openai_compatible' && (
-                <div className="space-y-2">
-                  <Label htmlFor="ai-base-url">{t('baseUrl')}</Label>
-                  <Input
-                    id="ai-base-url"
-                    value={baseUrl}
-                    onChange={(e) => setBaseUrl(e.target.value)}
-                    placeholder="https://api.example.com/v1"
-                    disabled={disabled}
-                    autoComplete="off"
-                  />
-                  <p className="text-xs text-muted-foreground">{t('baseUrlHint')}</p>
-                </div>
-              )}
+          <CardContent className="space-y-5">
+            {/* BYOK Notice */}
+            <div className="flex items-start gap-2.5 rounded-[14px] border border-amber-200 bg-amber-50/90 px-4 py-3 text-xs leading-relaxed text-amber-900 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200">
+              <ShieldCheck className="mt-0.5 size-4 shrink-0 text-amber-600 dark:text-amber-300" />
+              <span>{tZen('byokNotice')}</span>
             </div>
 
+            {/* 4 Provider Cards */}
             <div className="space-y-2">
-              <Label htmlFor="ai-key">{t('apiKey')}</Label>
-              <div className="flex gap-2">
-                <div className="relative flex-1">
+              <Label className="text-xs font-bold tracking-[0.5px] text-muted-foreground uppercase">
+                {tZen('selectProvider')}
+              </Label>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {providerCards.map((card) => {
+                  const selected = provider === card.id;
+                  return (
+                    <button
+                      key={card.id}
+                      type="button"
+                      disabled={disabled}
+                      onClick={() => handleProviderChange(card.id)}
+                      className={cn(
+                        'flex flex-col items-start justify-between gap-2 rounded-[14px] border p-3.5 text-left transition-all focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:opacity-50',
+                        selected
+                          ? 'border-primary bg-accent/45 ring-1 ring-primary dark:bg-accent/25'
+                          : 'border-border bg-card hover:border-[#bde5dd] hover:bg-muted/30',
+                      )}
+                    >
+                      <span className="text-sm font-semibold text-foreground">
+                        {card.name}
+                      </span>
+                      <span
+                        className={cn(
+                          'inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold',
+                          card.badgeClass,
+                        )}
+                      >
+                        {card.badge}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-2">
+                <Label htmlFor="ai-key">{t('apiKey')}</Label>
+                <div className="relative">
                   <Input
                     id="ai-key"
                     type={showKey ? 'text' : 'password'}
@@ -357,11 +412,12 @@ export function AiConfig() {
                     placeholder={KEY_PLACEHOLDER[provider]}
                     disabled={disabled}
                     autoComplete="off"
+                    className="h-10 rounded-[12px] bg-[#fbfdfd] pr-10 font-mono text-xs dark:bg-muted/40"
                   />
                   <button
                     type="button"
                     onClick={() => setShowKey((s) => !s)}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
                     tabIndex={-1}
                   >
                     {showKey ? (
@@ -371,19 +427,35 @@ export function AiConfig() {
                     )}
                   </button>
                 </div>
-                <Button
-                  variant="outline"
-                  onClick={handleTest}
-                  disabled={disabled || testing}
-                >
-                  {testing ? (
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  ) : (
-                    <CheckCircle2 className="mr-2 h-4 w-4" />
-                  )}
-                  {t('testKey')}
-                </Button>
               </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="ai-model">{t('model')}</Label>
+                <Input
+                  id="ai-model"
+                  value={model}
+                  onChange={(e) => setModel(e.target.value)}
+                  placeholder={AI_PROVIDER_DEFAULT_MODEL[provider]}
+                  disabled={disabled}
+                  className="h-10 rounded-[12px] bg-[#fbfdfd] font-mono text-xs dark:bg-muted/40"
+                />
+              </div>
+
+              {provider === 'openai_compatible' && (
+                <div className="space-y-2 sm:col-span-2">
+                  <Label htmlFor="ai-base-url">{t('baseUrl')}</Label>
+                  <Input
+                    id="ai-base-url"
+                    value={baseUrl}
+                    onChange={(e) => setBaseUrl(e.target.value)}
+                    placeholder="https://api.example.com/v1"
+                    disabled={disabled}
+                    autoComplete="off"
+                    className="h-10 rounded-[12px] bg-[#fbfdfd] font-mono text-xs dark:bg-muted/40"
+                  />
+                  <p className="text-xs text-muted-foreground">{t('baseUrlHint')}</p>
+                </div>
+              )}
             </div>
 
             <div className="space-y-2">
@@ -410,6 +482,7 @@ export function AiConfig() {
                 placeholder="sk-... (OpenAI)"
                 disabled={disabled}
                 autoComplete="off"
+                className="h-10 rounded-[12px] bg-[#fbfdfd] font-mono text-xs dark:bg-muted/40"
               />
               <p className="text-xs text-muted-foreground">
                 {t('embeddingsHint', {
@@ -417,17 +490,68 @@ export function AiConfig() {
                 })}
               </p>
             </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Button
+                variant="outline"
+                onClick={handleTest}
+                disabled={disabled || testing}
+                className="h-10 rounded-[12px] border-border px-4"
+              >
+                {testing ? (
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                ) : (
+                  <CheckCircle2 className="mr-2 h-4 w-4 text-primary" />
+                )}
+                {tZen('testConnection')}
+              </Button>
+              <Button
+                onClick={handleSave}
+                disabled={disabled}
+                className="h-10 flex-1 rounded-[12px] bg-primary font-semibold text-primary-foreground hover:bg-primary/90 sm:flex-none sm:px-6"
+              >
+                {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                {tZen('saveConfigBtn')}
+              </Button>
+            </div>
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="rounded-[20px] border-border shadow-xs">
           <CardHeader>
-            <CardTitle className="text-base">{t('behaviour')}</CardTitle>
-            <CardDescription>
-              {t('behaviourDesc')}
-            </CardDescription>
+            <div className="flex items-center gap-3">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-[#e8f2ff] text-[#0179ff] dark:bg-sky-950/60 dark:text-sky-300">
+                <Sliders className="size-4" />
+              </span>
+              <div>
+                <CardTitle className="text-base font-bold">{tZen('personaTitle')}</CardTitle>
+                <CardDescription>
+                  {t('behaviourDesc')}
+                </CardDescription>
+              </div>
+            </div>
           </CardHeader>
           <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <p className="text-[10px] font-bold tracking-[0.7px] text-muted-foreground uppercase">
+                {tZen('personaQuickPresets')}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {presets.map((preset) => (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    disabled={disabled}
+                    onClick={() => setSystemPrompt(preset.prompt)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-[#fbfdfd] px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-primary hover:bg-accent/60 hover:text-primary disabled:opacity-50 dark:bg-muted/40"
+                  >
+                    <Sparkles className="size-3 text-primary" />
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             <div className="space-y-2">
               <Label htmlFor="ai-prompt">{t('businessContext')}</Label>
               <Textarea
@@ -437,12 +561,25 @@ export function AiConfig() {
                 placeholder={t('promptPlaceholder')}
                 rows={5}
                 disabled={disabled}
+                className="rounded-[14px] border-border bg-[#fbfdfd] font-mono text-xs leading-relaxed dark:bg-muted/40"
               />
+              <div className="flex items-center justify-between text-xs text-muted-foreground">
+                <span>{tZen('personaCharCount', { count: systemPrompt.length })}</span>
+                <button
+                  type="button"
+                  disabled={disabled || !systemPrompt}
+                  onClick={() => setSystemPrompt('')}
+                  className="inline-flex items-center gap-1 font-medium text-primary hover:underline disabled:opacity-40"
+                >
+                  <RotateCcw className="size-3" />
+                  {tZen('resetDefault')}
+                </button>
+              </div>
             </div>
 
-            <div className="flex items-center justify-between gap-4 rounded-md border border-border p-3">
+            <div className="flex items-center justify-between gap-4 rounded-[14px] border border-border p-3.5">
               <div>
-                <p className="text-sm font-medium text-foreground">
+                <p className="text-sm font-semibold text-foreground">
                   {t('enableAssistant')}
                 </p>
                 <p className="text-xs text-muted-foreground">
@@ -456,9 +593,9 @@ export function AiConfig() {
               />
             </div>
 
-            <div className="flex items-center justify-between gap-4 rounded-md border border-border p-3">
+            <div className="flex items-center justify-between gap-4 rounded-[14px] border border-border p-3.5">
               <div>
-                <p className="text-sm font-medium text-foreground">
+                <p className="text-sm font-semibold text-foreground">
                   {t('autoReply')}
                 </p>
                 <p className="text-xs text-muted-foreground">
@@ -491,7 +628,7 @@ export function AiConfig() {
                   )
                 }
                 disabled={disabled || !autoReplyEnabled}
-                className="w-20"
+                className="w-20 rounded-[12px]"
               />
             </div>
 
@@ -507,7 +644,7 @@ export function AiConfig() {
                 }
                 disabled={disabled || !autoReplyEnabled}
               >
-                <SelectTrigger id="ai-handoff">
+                <SelectTrigger id="ai-handoff" className="rounded-[12px]">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -554,9 +691,13 @@ export function AiConfig() {
             <span />
           )}
 
-          <Button onClick={handleSave} disabled={disabled}>
+          <Button
+            onClick={handleSave}
+            disabled={disabled}
+            className="h-10 rounded-[12px] bg-primary px-6 font-semibold text-primary-foreground hover:bg-primary/90"
+          >
             {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            {t('save')}
+            {tZen('saveConfigBtn')}
           </Button>
         </div>
       </div>

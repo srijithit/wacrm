@@ -4,148 +4,127 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { cn } from "@/lib/utils";
-import { useAuth } from "@/hooks/use-auth";
-import { useTotalUnread } from "@/hooks/use-total-unread";
-import { useUnreadNotifications } from "@/hooks/use-unread-notifications";
-import { SignOutConfirmDialog } from "@/components/layout/sign-out-dialog";
+import { useTranslations } from "next-intl";
 import {
-  Bell,
+  Award,
   Bot,
-  Building2,
-  Crown,
   GitBranch,
-  LayoutDashboard,
+  LayoutGrid,
   LogOut,
+  Megaphone,
   MessageSquare,
-  Radio,
+  PanelLeftClose,
+  PanelLeftOpen,
   Settings,
-  Shield,
-  User,
-  UserCog,
   Users,
-  UsersRound,
   Workflow,
   X,
   Zap,
 } from "lucide-react";
-import type { AccountRole } from "@/lib/auth/roles";
 
-// Per-role chip metadata used in the sidebar's account strip + the
-// Members tab roster. Keeping this near both consumers in a single
-// place avoids drift between the two surfaces — when a designer
-// wants to recolour "agent" rows, this is the one diff.
-const ROLE_CHIP: Record<
-  AccountRole,
-  { icon: typeof Crown; labelKey: string; className: string }
-> = {
-  owner: {
-    icon: Crown,
-    labelKey: "roleOwner",
-    // Amber: scarce, immutable, "the boss" — gets visual emphasis.
-    className:
-      "border-amber-500/40 bg-amber-500/10 text-amber-300",
-  },
-  admin: {
-    icon: Shield,
-    labelKey: "roleAdmin",
-    // Primary-tinted: significant but not as scarce as owner.
-    className:
-      "border-primary/40 bg-primary/10 text-primary",
-  },
-  agent: {
-    icon: UserCog,
-    labelKey: "roleAgent",
-    // Neutral slate: the operational default.
-    className:
-      "border-border bg-muted text-foreground",
-  },
-  viewer: {
-    icon: User,
-    labelKey: "roleViewer",
-    // Muted slate: read-only role; visually quieter than agent.
-    className:
-      "border-border bg-card text-muted-foreground",
-  },
-};
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-} from "@/components/ui/avatar";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { cn } from "@/lib/utils";
+import { useAuth } from "@/hooks/use-auth";
+import { useTotalUnread } from "@/hooks/use-total-unread";
+import { SignOutConfirmDialog } from "@/components/layout/sign-out-dialog";
+
+const COLLAPSE_STORAGE_KEY = "zenaiwa.sidebar-collapsed";
 
 interface NavItem {
   href: string;
   labelKey: string;
-  icon: typeof LayoutDashboard;
-  /**
-   * When true, the nav row renders a small "Beta" chip after the label.
-   * Purely informational — doesn't affect routing or access.
-   */
+  icon: typeof MessageSquare;
   beta?: boolean;
 }
 
-const navItems: NavItem[] = [
-  { href: "/dashboard", labelKey: "dashboard", icon: LayoutDashboard },
-  { href: "/inbox", labelKey: "inbox", icon: MessageSquare },
-  { href: "/notifications", labelKey: "notifications", icon: Bell },
-  { href: "/contacts", labelKey: "contacts", icon: Users },
-  { href: "/pipelines", labelKey: "pipelines", icon: GitBranch },
-  { href: "/broadcasts", labelKey: "broadcasts", icon: Radio },
-  { href: "/automations", labelKey: "automations", icon: Zap },
-  { href: "/flows", labelKey: "flows", icon: Workflow, beta: true },
-  { href: "/agents", labelKey: "aiAgents", icon: Bot },
-];
+interface NavGroup {
+  id: string;
+  labelKey: string;
+  pillHeader?: boolean;
+  items: NavItem[];
+}
 
-const bottomNavItems = [
-  { href: "/settings", labelKey: "settings", icon: Settings },
+const NAV_GROUPS: NavGroup[] = [
+  {
+    id: "workspace",
+    labelKey: "groupWorkspace",
+    pillHeader: true,
+    items: [
+      { href: "/inbox", labelKey: "whatsappInbox", icon: MessageSquare },
+      { href: "/contacts", labelKey: "contacts", icon: Users },
+      { href: "/pipelines", labelKey: "pipelines", icon: GitBranch },
+    ],
+  },
+  {
+    id: "ai",
+    labelKey: "groupAi",
+    items: [{ href: "/agents", labelKey: "aiAssistants", icon: Bot }],
+  },
+  {
+    id: "engagement",
+    labelKey: "groupEngagement",
+    items: [
+      { href: "/broadcasts", labelKey: "campaigns", icon: Megaphone },
+      { href: "/automations", labelKey: "automations", icon: Zap },
+      { href: "/templates", labelKey: "templates", icon: LayoutGrid },
+      { href: "/flows", labelKey: "flows", icon: Workflow, beta: true },
+    ],
+  },
+  {
+    id: "account",
+    labelKey: "groupAccount",
+    items: [
+      { href: "/settings", labelKey: "manage", icon: Settings },
+      { href: "/plans", labelKey: "plans", icon: Award },
+    ],
+  },
 ];
 
 interface SidebarProps {
   /** Controlled on mobile by the Header's hamburger button. Ignored on lg+. */
   open?: boolean;
   onClose?: () => void;
+  /** When true, hides the static desktop sidebar (e.g. Home Bento view) while keeping the mobile drawer active. */
+  hideOnDesktop?: boolean;
 }
 
-import { useTranslations } from "next-intl";
-
-export function Sidebar({ open = false, onClose }: SidebarProps) {
+export function Sidebar({
+  open = false,
+  onClose,
+  hideOnDesktop = false,
+}: SidebarProps) {
   const t = useTranslations("Sidebar");
   const pathname = usePathname();
-  const { profile, profileLoading, account, accountRole, signOut, canManageMembers, isPlatformAdmin } = useAuth();
+  const { profile, accountRole, signOut } = useAuth();
   const [signOutConfirmOpen, setSignOutConfirmOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const totalUnread = useTotalUnread();
-  const unreadNotifications = useUnreadNotifications();
-  // Only surface the account-name strip when it actually carries
-  // information. A solo user's personal account is named after them
-  // (the 017 signup trigger seeds it from `full_name`), so showing it
-  // here would just duplicate the user name in the footer below. Once
-  // the account is renamed or the user joins a shared account, the
-  // name diverges and the strip becomes meaningful — that's the signal
-  // we gate on. Wait for the profile fetch to settle first, otherwise
-  // the strip flashes in once the row resolves (a layout jump).
-  const showAccountStrip =
-    !profileLoading &&
-    !!account?.name &&
-    account.name !== profile?.full_name;
 
-  // Close the drawer when route changes — users opened it to navigate,
-  // so once they pick a destination the drawer should get out of the way.
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem(COLLAPSE_STORAGE_KEY);
+      if (stored === "true") setCollapsed(true);
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const toggleCollapse = () => {
+    setCollapsed((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(COLLAPSE_STORAGE_KEY, String(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
+
   useEffect(() => {
     onClose?.();
-    // Only pathname drives this — onClose identity doesn't need to re-run it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 
-  // Lock body scroll and allow Escape to close while the drawer is open on
-  // mobile. No-ops on desktop because the sidebar isn't positioned there.
   useEffect(() => {
     if (!open) return;
     const prev = document.body.style.overflow;
@@ -160,11 +139,15 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
     };
   }, [open, onClose]);
 
+  const initial =
+    profile?.full_name?.charAt(0)?.toUpperCase() ??
+    profile?.email?.charAt(0)?.toUpperCase() ??
+    "U";
+
+  const roleText = accountRole ? accountRole.toUpperCase() : "MEMBER";
+
   return (
     <>
-      {/* Backdrop — only exists on mobile and only when open. Clicking
-          it closes the drawer. Hidden from lg+ since the sidebar is
-          part of the main flex row there. */}
       <button
         type="button"
         aria-label={t("closeMenu")}
@@ -179,272 +162,199 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
 
       <aside
         className={cn(
-          // Mobile: fixed drawer that slides in from the left.
-          "fixed inset-y-0 left-0 z-40 flex h-full w-64 flex-col border-r border-border bg-card",
-          "transition-transform duration-200 ease-out will-change-transform",
+          "fixed inset-y-0 left-0 z-40 flex h-full w-[240px] flex-col border-r border-sidebar-border bg-sidebar font-[family-name:var(--font-sidebar)] transition-transform duration-200 ease-out will-change-transform",
           open ? "translate-x-0" : "-translate-x-full",
-          // Desktop: static, always visible — reset all the mobile framing.
-          "lg:static lg:z-0 lg:w-60 lg:translate-x-0 lg:transition-none",
+          hideOnDesktop
+            ? "lg:hidden"
+            : cn(
+                "lg:static lg:z-0 lg:translate-x-0 lg:transition-[width] lg:duration-200",
+                collapsed ? "lg:w-[76px]" : "lg:w-[240px]",
+              ),
         )}
         aria-label={t("primaryNav")}
       >
-        {/* Logo row. On mobile we put a close button here; on desktop the
-            close button is hidden since the sidebar is always-visible. */}
-        <div className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border px-4">
-          <Link href="/dashboard" className="flex items-center gap-2.5 min-w-0">
-            <div className="relative flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#040214] ring-1 ring-border shadow-sm">
-              <Image
-                src="/logo-mark.png"
-                alt="Royaal CRM"
-                width={32}
-                height={32}
-                className="size-full object-cover"
-                priority
-              />
-            </div>
-            <div className="flex flex-col min-w-0">
-              <span className="truncate text-sm font-bold tracking-tight text-foreground leading-none">
-                {t("title")}
-              </span>
-              <span className="truncate text-[10px] text-muted-foreground leading-tight mt-0.5">
-                WhatsApp CRM
-              </span>
-            </div>
+        {/* Brand Header */}
+        <div
+          className={cn(
+            "flex h-16 shrink-0 items-center justify-between border-b border-sidebar-border px-5",
+            collapsed && "lg:justify-center lg:px-3",
+          )}
+        >
+          <Link
+            href="/dashboard"
+            className={cn(
+              "flex items-center gap-2 overflow-hidden",
+              collapsed && "lg:hidden",
+            )}
+          >
+            <Image
+              src="/zenaiwa-logo.png"
+              alt={t("title")}
+              width={112}
+              height={28}
+              className="h-7 w-[112px] object-contain dark:brightness-0 dark:invert"
+              priority
+            />
           </Link>
+
+          {!hideOnDesktop && (
+            <button
+              type="button"
+              onClick={toggleCollapse}
+              aria-label={
+                collapsed ? t("expandSidebar") : t("collapseSidebar")
+              }
+              title={collapsed ? t("expandSidebar") : t("collapseSidebar")}
+              className="hidden size-8 items-center justify-center rounded-md border border-border bg-background text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:flex"
+            >
+              {collapsed ? (
+                <PanelLeftOpen className="size-4" />
+              ) : (
+                <PanelLeftClose className="size-4" />
+              )}
+            </button>
+          )}
+
           <button
             type="button"
             onClick={onClose}
             aria-label={t("closeMenu")}
-            className="flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground lg:hidden"
+            className="flex size-9 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground lg:hidden"
           >
-            <X className="h-5 w-5" />
+            <X className="size-5" />
           </button>
         </div>
 
-        {/* Main navigation */}
-        <nav className="flex-1 overflow-y-auto px-3 py-4">
-          <ul className="flex flex-col gap-1">
-            {navItems.map((item) => {
-              const isActive =
-                pathname === item.href ||
-                (item.href !== "/dashboard" && pathname.startsWith(item.href));
-
-              const showUnreadDot =
-                item.href === "/inbox" && totalUnread > 0 && !isActive;
-
-              // Unlike the inbox dot, the notifications count stays visible
-              // even while the page is active — it reflects unread state
-              // (cleared by marking notifications read), not "currently
-              // viewing this section".
-              const showNotificationBadge =
-                item.href === "/notifications" && unreadNotifications > 0;
-
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
+        {/* Grouped Navigation */}
+        <nav className="flex-1 overflow-y-auto px-3 py-5">
+          <div className="flex flex-col gap-6">
+            {NAV_GROUPS.map((group) => (
+              <div key={group.id} className="flex flex-col gap-1">
+                {group.pillHeader ? (
+                  <div
                     className={cn(
-                      // Taller on mobile so fingers can hit the row reliably (≥44px).
-                      "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors lg:py-2",
-                      isActive
-                        ? "bg-primary/10 text-primary"
-                        : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                      "mb-1 rounded-full bg-surface-mint px-3 py-2 text-center text-[11px] font-semibold uppercase tracking-[0.55px] text-muted-foreground dark:bg-muted/70",
+                      collapsed && "lg:hidden",
                     )}
                   >
-                    <item.icon className="h-4 w-4" />
-                    <span className="flex-1">{t(item.labelKey as string)}</span>
-                    {item.beta && (
-                      <span
-                        aria-label={t("beta")}
-                        className="rounded-full border border-amber-500/40 bg-amber-500/10 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-amber-300"
-                      >
-                        {t("beta")}
-                      </span>
-                    )}
-                    {showUnreadDot && (
-                      <span
-                        aria-label={t("unreadConversations", { count: totalUnread })}
-                        className="relative flex h-2 w-2"
-                      >
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
-                        <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
-                      </span>
-                    )}
-                    {showNotificationBadge && (
-                      <span
-                        aria-label={t("unreadNotifications", { count: unreadNotifications })}
-                        className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-semibold text-primary-foreground"
-                      >
-                        {unreadNotifications > 9 ? "9+" : unreadNotifications}
-                      </span>
-                    )}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-
-          <div className="my-4 border-t border-border" />
-
-          <ul className="flex flex-col gap-1">
-            {bottomNavItems.map((item) => {
-              const isActive = pathname.startsWith(item.href);
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
+                    {t(group.labelKey)}
+                  </div>
+                ) : (
+                  <div
                     className={cn(
-                      "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors lg:py-2",
-                      isActive
-                        ? "bg-primary/10 text-primary"
-                        : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                      "px-3 pb-0.5 text-[11px] font-semibold uppercase tracking-[0.55px] text-muted-foreground",
+                      collapsed && "lg:hidden",
                     )}
                   >
-                    <item.icon className="h-4 w-4" />
-                    {t(item.labelKey as string)}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+                    {t(group.labelKey)}
+                  </div>
+                )}
+
+                <ul className="flex flex-col gap-1">
+                  {group.items.map((item) => {
+                    const isActive =
+                      pathname === item.href ||
+                      pathname.startsWith(`${item.href}/`);
+                    const showUnread =
+                      item.href === "/inbox" && totalUnread > 0 && !isActive;
+
+                    return (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          title={collapsed ? t(item.labelKey) : undefined}
+                          className={cn(
+                            "flex items-center gap-2.5 rounded-[15px] px-3 py-2 text-[14px] transition-colors",
+                            collapsed && "lg:justify-center lg:px-2",
+                            isActive
+                              ? "bg-primary-soft font-semibold text-primary dark:bg-primary/15 dark:text-primary"
+                              : "font-medium text-muted-foreground hover:bg-surface-mint hover:text-foreground dark:hover:bg-muted",
+                          )}
+                        >
+                          <item.icon
+                            className={cn(
+                              "size-[16px] shrink-0",
+                              isActive
+                                ? "text-primary"
+                                : "text-muted-foreground",
+                            )}
+                          />
+                          <span
+                            className={cn(
+                              "flex-1 truncate leading-5",
+                              collapsed && "lg:hidden",
+                            )}
+                          >
+                            {t(item.labelKey)}
+                          </span>
+                          {item.beta && !collapsed && (
+                            <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+                              {t("beta")}
+                            </span>
+                          )}
+                          {showUnread && (
+                            <span
+                              aria-label={t("unreadConversations", {
+                                count: totalUnread,
+                              })}
+                              className={cn(
+                                "relative flex size-2 shrink-0",
+                                collapsed && "lg:absolute lg:right-2 lg:top-2",
+                              )}
+                            >
+                              <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-75" />
+                              <span className="relative inline-flex size-2 rounded-full bg-primary" />
+                            </span>
+                          )}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
         </nav>
 
-        {/* User section */}
-        <div className="shrink-0 border-t border-border p-3">
-          {/* Account name display — surfaced only when the account
-              name differs from the user's own name (see
-              `showAccountStrip`). For a default solo account the two
-              match, so we hide it to avoid duplicating the user name
-              below; for renamed or shared accounts it tells the user
-              which account they're acting in. */}
-          {showAccountStrip && account?.name ? (
-            <div className="mb-2 flex items-center gap-2 px-3 text-xs text-muted-foreground">
-              <UsersRound className="size-3.5 shrink-0" />
-              {/* `title=` exposes the full name on hover when it
-                  gets truncated (long account names + narrow
-                  sidebars). Cheap a11y win. */}
-              <span className="truncate" title={account.name}>
-                {account.name}
-              </span>
-              {accountRole ? (
-                // Always render the chip — owners used to be
-                // invisible here, which made them indistinguishable
-                // from admins at a glance. Now everyone sees their
-                // role (with a colour cue) regardless of tier.
-                (() => {
-                  const meta = ROLE_CHIP[accountRole];
-                  const Icon = meta.icon;
-                  return (
-                    <span
-                      className={`ml-auto inline-flex shrink-0 items-center gap-1 rounded-full border px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wider ${meta.className}`}
-                    >
-                      <Icon className="size-3" />
-                      {t(meta.labelKey as string)}
-                    </span>
-                  );
-                })()
-              ) : null}
-            </div>
-          ) : null}
-          <DropdownMenu>
-            <DropdownMenuTrigger className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left transition-colors hover:bg-muted/60 focus:bg-muted/60 focus:outline-none data-popup-open:bg-muted/60">
-              <Avatar className="size-8 shrink-0">
-                {profile?.avatar_url ? (
-                  <AvatarImage
-                    src={profile.avatar_url}
-                    alt={profile.full_name ?? t("defaultAvatar")}
-                  />
-                ) : null}
-                <AvatarFallback className="bg-primary/10 text-sm font-medium text-primary">
-                  {profile?.full_name?.charAt(0)?.toUpperCase() ??
-                    profile?.email?.charAt(0)?.toUpperCase() ??
-                    "U"}
-                </AvatarFallback>
-              </Avatar>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium text-foreground">
+        {/* Bottom User Footer (matches Figma Campaigns/Templates sidebar footer) */}
+        <div
+          className={cn(
+            "shrink-0 border-t border-sidebar-border px-4 py-3.5",
+            collapsed && "lg:px-2",
+          )}
+        >
+          <div
+            className={cn(
+              "flex items-center justify-between gap-2",
+              collapsed && "lg:flex-col",
+            )}
+          >
+            <Link
+              href="/settings?tab=profile"
+              className="flex min-w-0 items-center gap-2.5 rounded-lg p-1 transition-colors hover:bg-muted/60"
+            >
+              <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">
+                {initial}
+              </div>
+              <div className={cn("min-w-0", collapsed && "lg:hidden")}>
+                <p className="truncate text-sm font-semibold text-foreground leading-5">
                   {profile?.full_name ?? t("defaultUser")}
                 </p>
-                <p className="truncate text-xs text-muted-foreground">
-                  {profile?.email ?? ""}
+                <p className="truncate text-[11px] font-semibold uppercase tracking-[0.4px] text-muted-foreground leading-[14px]">
+                  {roleText}
                 </p>
               </div>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent
-              align="end"
-              side="top"
-              sideOffset={6}
-              className="min-w-56 bg-popover text-popover-foreground ring-border"
+            </Link>
+            <button
+              type="button"
+              onClick={() => setSignOutConfirmOpen(true)}
+              aria-label={t("menuSignOut")}
+              title={t("menuSignOut")}
+              className="flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
             >
-              <div className="border-b border-border px-2 py-1.5 mb-1">
-                <div className="flex items-center justify-between gap-2">
-                  <p className="truncate text-sm font-medium text-foreground">
-                    {profile?.full_name ?? t("defaultUser")}
-                  </p>
-                  {accountRole && (
-                    <span className="rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold text-primary uppercase">
-                      {accountRole}
-                    </span>
-                  )}
-                </div>
-                <p className="truncate text-xs text-muted-foreground">
-                  {profile?.email ?? ""}
-                </p>
-                {account?.name && (
-                  <p className="mt-1 flex items-center gap-1 text-[11px] font-medium text-muted-foreground">
-                    <Building2 className="size-3 text-primary" />
-                    <span className="truncate">{account.name}</span>
-                  </p>
-                )}
-              </div>
-              <DropdownMenuItem
-                render={
-                  <Link
-                    href="/settings?tab=profile"
-                    onClick={onClose}
-                    className="text-popover-foreground focus:bg-accent focus:text-accent-foreground"
-                  />
-                }
-              >
-                <User className="size-4" />
-                {t("menuProfile")}
-              </DropdownMenuItem>
-              {isPlatformAdmin && (
-                <DropdownMenuItem
-                  render={
-                    <Link
-                      href="/settings?tab=tenants"
-                      onClick={onClose}
-                      className="text-popover-foreground focus:bg-accent focus:text-accent-foreground"
-                    />
-                  }
-                >
-                  <Building2 className="size-4" />
-                  {t("menuTenants")}
-                </DropdownMenuItem>
-              )}
-              <DropdownMenuItem
-                render={
-                  <Link
-                    href="/settings?tab=whatsapp"
-                    onClick={onClose}
-                    className="text-popover-foreground focus:bg-accent focus:text-accent-foreground"
-                  />
-                }
-              >
-                <Settings className="size-4" />
-                {t("menuSettings")}
-              </DropdownMenuItem>
-              <DropdownMenuSeparator className="bg-border" />
-              <DropdownMenuItem
-                onClick={() => setSignOutConfirmOpen(true)}
-                className="text-popover-foreground focus:bg-accent focus:text-accent-foreground"
-              >
-                <LogOut className="size-4" />
-                {t("menuSignOut")}
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+              <LogOut className="size-4" />
+            </button>
+          </div>
         </div>
       </aside>
 

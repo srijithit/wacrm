@@ -4,8 +4,8 @@
     "titleWelcome": "다시 오신 것을 환영합니다",
     "descAccept": "로그인하시면 초대 페이지로 이동합니다.",
     "descWelcome": "계정에 로그인하세요",
-    "signInTitle": "Royaal CRM 로그인",
-    "signInSubtitle": "자격 증명을 입력하여 Royaal CRM 워크스페이스에 접속하세요",
+    "signInTitle": "ZenAiWa 로그인",
+    "signInSubtitle": "자격 증명을 입력하여 ZenAiWa 워크스페이스에 접속하세요",
     "emailLabel": "이메일",
     "emailOrUsernameLabel": "이메일 또는 사용자 이름",
     "emailPlaceholder": "you@example.com",
@@ -20,7 +20,7 @@
     "noAccount": "계정이 없으신가요?",
     "createAccount": "계정 만들기",
     "contactAdmin": "계정이나 새 워크스페이스가 필요하신가요? 플랫폼 관리자에게 문의하세요",
-    "protectedBy": "Royaal CRM Enterprise Cloud • 엔터프라이즈 멀티 테넌트 클라우드 데이터베이스로 보호됨",
+    "protectedBy": "ZenAiWa Enterprise Cloud • 엔터프라이즈 멀티 테넌트 클라우드 데이터베이스로 보호됨",
     "platformBadge": "상업용 멀티 테넌트 WhatsApp 플랫폼",
     "heroTitle1": "비즈니스를 확장하세요",
     "heroTitle2": "AI 오토파일럿과 함께.",
@@ -37,7 +37,7 @@
     "linkInvalid": "이 링크로는 로그인할 수 없습니다. 이메일 인증 중이었다면 이미 인증이 완료되었을 수 있으니 아래에서 로그인하세요. 비밀번호 재설정은 새 링크를 요청한 뒤 요청한 브라우저에서 열어 주세요."
   },
   "Sidebar": {
-    "title": "Royaal CRM",
+    "title": "ZenAiWa",
     "primaryNav": "기본 메뉴",
     "dashboard": "대시보드",
     "inbox": "인박스",
@@ -63,10 +63,22 @@
     "menuTenants": "테넌트 및 워크스페이스",
     "menuSettings": "설정",
     "menuSignOut": "로그아웃",
-    "signOutConfirmTitle": "로그아웃하시겠습니까?",
-    "signOutConfirmDesc": "계정에서 로그아웃하시겠습니까?",
-    "signOutConfirmYes": "예, 로그아웃",
-    "signOutConfirmNo": "아니요, 취소"
+    "signOutConfirmTitle": "로그아웃 확인",
+    "signOutConfirmDesc": "워크스페이스에서 로그아웃하시겠습니까?",
+    "signOutConfirmYes": "로그아웃",
+    "signOutConfirmNo": "취소",
+    "groupWorkspace": "워크스페이스",
+    "groupAi": "AI",
+    "groupEngagement": "참여",
+    "groupAccount": "계정",
+    "whatsappInbox": "WhatsApp 받은편지함",
+    "aiAssistants": "AI 어시스턴트",
+    "campaigns": "캠페인",
+    "templates": "템플릿",
+    "manage": "관리",
+    "plans": "요금제",
+    "collapseSidebar": "사이드바 접기",
+    "expandSidebar": "사이드바 펼치기"
   },
   "Header": {
     "dashboard": "대시보드",
@@ -85,10 +97,20 @@
     "menuTenants": "테넌트 및 워크스페이스",
     "menuSettings": "설정",
     "menuSignOut": "로그아웃",
-    "signOutConfirmTitle": "로그아웃하시겠습니까?",
-    "signOutConfirmDesc": "계정에서 로그아웃하시겠습니까?",
-    "signOutConfirmYes": "예, 로그아웃",
-    "signOutConfirmNo": "아니요, 취소"
+    "signOutConfirmTitle": "로그아웃 확인",
+    "signOutConfirmDesc": "워크스페이스에서 로그아웃하시겠습니까?",
+    "signOutConfirmYes": "로그아웃",
+    "signOutConfirmNo": "취소",
+    "home": "홈",
+    "workspace": "워크스페이스",
+    "integration": "연동",
+    "metaCloudApi": "Meta Cloud API",
+    "ecommerceWp": "이커머스 & WP",
+    "searchPlaceholder": "검색...",
+    "searchTitle": "빠른 이동",
+    "subscriptionPlans": "구독 및 요금제",
+    "templates": "템플릿",
+    "plans": "요금제"
   },
   "ModeToggle": {
     "switchMode": "{mode} 모드로 전환"
@@ -355,6 +377,46 @@
         "hoursOnly": "{value}시간",
         "days": "{value}일 {remainder}시간",
         "daysOnly": "{value}일"
+      },
+      "hero": {
+        "workspaceSubtitle": "{workspace} 현황 한눈에 보기.",
+        "workspaceBadge": "워크스페이스 개요",
+        "activeBadge": "활성 워크스페이스",
+        "setupNeededBadge": "설정 필요",
+        "managePlans": "요금제",
+        "periodWindow": "조회 기간",
+        "daysValue": "{count, plural, =1 {1일} other {#일}}",
+        "replyTargetLabel": "응답 목표",
+        "replyTargetMinutes": "{minutes}분",
+        "teammatesOnline": "{count, plural, =0 {0명 온라인} =1 {1명 온라인} other {#명 온라인}}",
+        "setupRingTitle": "설정 완료율",
+        "winRateRingTitle": "성사율",
+        "inboundMessagesLabel": "수신 메시지 ({days}일)",
+        "aiRepliesLabel": "AI 응답 ({days}일)",
+        "openPipelineLabel": "진행 중인 거래",
+        "quickActionsTitle": "빠른 작업",
+        "quickActionsSubtitle": "자주 쓰는 작업과 빠른 이동",
+        "quickActions": {
+          "newCampaign": "새 캠페인",
+          "contacts": "연락처",
+          "templates": "템플릿",
+          "aiAssistants": "AI 어시스턴트",
+          "inbox": "받은편지함"
+        },
+        "finishSetupTitle": "설정 마무리하기",
+        "finishSetupSubtitle": "ZenAiWa를 최대한 활용하기 위한 기본 단계",
+        "donePill": "완료",
+        "sheetsStepTitle": "Google Sheets 저장소 (리드 옵션)",
+        "sheetsStepDesc": "빠른 리드 백업 및 내보내기용 시트 링크 연결",
+        "sheetsAutoSync": "자동 동기화",
+        "plansStepTitle": "요금제 선택",
+        "plansStepDesc": "더 높은 한도와 좌석, AI 기능 잠금 해제",
+        "learnTitle": "학습 및 도움말",
+        "learnSubtitle": "문서, 가이드 및 워크스페이스 지원",
+        "learnGuidesTitle": "WhatsApp 및 템플릿 설정",
+        "learnGuidesDesc": "Meta Cloud API 및 메시지 승인 관리",
+        "learnSupportTitle": "도움말 및 액세스 제어",
+        "learnSupportDesc": "워크스페이스 권한 및 지원 액세스 관리"
       }
     }
   },
@@ -378,7 +440,8 @@
       "clearAll": "모두 지우기",
       "noConversations": "대화를 찾을 수 없습니다",
       "noMessagesYet": "아직 메시지가 없습니다",
-      "unknown": "알 수 없음"
+      "unknown": "알 수 없음",
+      "title": "내 받은편지함"
     },
     "messageThread": {
       "backToConversations": "대화 목록으로 돌아가기",
@@ -467,7 +530,8 @@
         "document": "문서",
         "audio": "오디오"
       },
-      "uploadFailed": "업로드에 실패했습니다."
+      "uploadFailed": "업로드에 실패했습니다.",
+      "draftShort": "AI 초안 작성"
     },
     "bubble": {
       "photo": "사진",
@@ -487,7 +551,8 @@
       "downloadFailed": "첨부파일을 다운로드할 수 없습니다",
       "viewImage": "이미지 보기",
       "expandVideo": "동영상 확대",
-      "imageAlt": "공유된 이미지"
+      "imageAlt": "공유된 이미지",
+      "aiPilot": "AI 자동 응답"
     },
     "mediaViewer": {
       "counter": "{total}개 중 {index}번째",
@@ -607,7 +672,34 @@
       "toastBulkDeleted": "연락처 {count}개가 삭제되었습니다",
       "filterByTag": "{name}(으)로 필터링",
       "removeTagFilter": "{name} 필터 제거",
-      "selectContact": "{name} 선택"
+      "selectContact": "{name} 선택",
+      "zenaiwa": {
+        "kpiLeads": "리드",
+        "kpiTags": "태그",
+        "kpiSelected": "활성 필터",
+        "live": "실시간",
+        "synced": "동기화됨",
+        "smart": "스마트",
+        "heroSubtitle": "목록, 칸반, 고급 필터 및 빠른 내보내기로 리드를 관리하세요.",
+        "activeCount": "{count}명 활성",
+        "allLeadsTab": "전체 리드",
+        "taggedTab": "태그됨",
+        "sheetsTitle": "Google Sheets 저장소 연동",
+        "sheetsSetupBadge": "저장소 링크 설정",
+        "sheetsSavedBadge": "저장됨",
+        "sheetsDesc": "빠른 리드 백업 및 CSV 내보내기를 위해 Google Apps Script 웹 앱 URL을 저장하세요.",
+        "sheetsPlaceholder": "Google Apps Script 웹 앱 URL 또는 시트 URL 붙여넣기...",
+        "sheetsSaveBtn": "링크 저장",
+        "sheetsSavedToast": "Google Sheets 링크가 저장되었습니다",
+        "exportCsvBtn": "CSV 내보내기",
+        "exportEmptyToast": "이 페이지에 내보낼 연락처가 없습니다",
+        "listView": "목록",
+        "kanbanView": "칸반",
+        "openChatAction": "채팅 열기",
+        "channelCol": "채널",
+        "whatsappBadge": "WHATSAPP",
+        "addTagChip": "+ 태그"
+      }
     },
     "form": {
       "addTitle": "연락처 추가",
@@ -1130,6 +1222,23 @@
       "apiRequestFailed": "브로드캐스트 API 요청 실패",
       "noPhoneOnContact": "연락처에 전화번호가 없습니다",
       "unknownError": "알 수 없는 오류"
+    },
+    "zenaiwa": {
+      "breadcrumbHome": "대시보드",
+      "breadcrumbCurrent": "브로드캐스트",
+      "heroTitle": "브로드캐스트 및 대량 캠페인",
+      "heroSubtitle": "승인된 Meta WhatsApp 템플릿과 오디언스 세분화로 대량 메시지를 발송하세요.",
+      "refreshBtn": "새로고침",
+      "totalCampaigns": "전체 캠페인",
+      "createdSuffix": "생성됨",
+      "deliveredRate": "전송률",
+      "readRate": "읽음률",
+      "messagesCount": "{count}건 전송",
+      "openedCount": "{count}건 읽음",
+      "searchPlaceholder": "캠페인 이름 또는 템플릿 검색...",
+      "filterAll": "전체",
+      "viewAction": "캠페인 보기",
+      "actionsCol": "작업"
     }
   },
   "Automations": {
@@ -1375,6 +1484,22 @@
         "when": "{subject} 조건",
         "noUrl": "URL 없음"
       }
+    },
+    "zenaiwa": {
+      "heroTitle": "자동화 및 이벤트 트리거",
+      "engineBadge": "워크플로 엔진",
+      "heroDesc": "대기 단계, 조건 분기 및 상담원 전환을 포함한 이벤트 기반 WhatsApp 퍼널을 구축하세요.",
+      "totalExecutions": "총 실행 횟수",
+      "activeWorkflows": "활성 워크플로",
+      "blueprintsMetric": "청사진",
+      "searchPlaceholder": "자동화 또는 트리거 검색...",
+      "filterAll": "전체 ({count})",
+      "filterActive": "활성 ({count})",
+      "filterPaused": "일시중지 ({count})",
+      "blueprintsTitle": "빠른 시작 청사진",
+      "oneClickBadge": "원클릭 배포",
+      "readyBadge": "청사진",
+      "deployLink": "템플릿 배포"
     }
   },
   "Flows": {
@@ -1870,6 +1995,28 @@
         "Marketing": "마케팅",
         "Utility": "유틸리티",
         "Authentication": "인증"
+      },
+      "zenaiwa": {
+        "countBadge": "{count}개 템플릿 구성됨",
+        "heroTitle": "자동 응답 & WhatsApp 메시지 템플릿",
+        "heroDesc": "브로드캐스트 및 자동화 워크플로를 위한 공식 Meta WhatsApp 템플릿을 관리하세요.",
+        "actionsLabel": "템플릿 작업",
+        "syncMetaBtn": "Meta 동기화",
+        "refreshBtn": "새로고침",
+        "createBtn": "공식 템플릿 만들기",
+        "searchPlaceholder": "이름, 언어 또는 내용으로 템플릿 검색...",
+        "shownCount": "{count}개 표시됨",
+        "statusAll": "전체",
+        "statusApproved": "승인됨",
+        "statusInReview": "검토 중",
+        "statusIssues": "문제 있음",
+        "catAll": "전체 템플릿",
+        "varsBadge": "변수 {count}개",
+        "keyPrefix": "키:",
+        "noMedia": "헤더 미디어 없음",
+        "viewBtn": "보기",
+        "previewTitle": "템플릿 미리보기",
+        "closeBtn": "닫기"
       }
     },
     "roles": {
@@ -2258,6 +2405,23 @@
       "textPlaceholder": "삽입할 메시지 텍스트",
       "cancel": "취소",
       "save": "저장"
+    },
+    "support": {
+      "cardTitle": "지원 액세스",
+      "cardDesc": "도움이 필요할 때마다 전담 워크스페이스 및 WhatsApp Cloud API 지원을 받을 수 있습니다.",
+      "contactBtn": "지원팀 문의하기",
+      "modalTitle": "지원팀 문의하기",
+      "modalDesc": "세부 정보를 공유해 주시면 곧 연락드리겠습니다.",
+      "nameLabel": "이름",
+      "namePlaceholder": "전체 이름을 입력하세요",
+      "phoneLabel": "전화번호",
+      "phonePlaceholder": "+82 10 0000 0000",
+      "queryLabel": "문의 내용",
+      "queryPlaceholder": "질문 또는 문제를 설명해 주세요...",
+      "cancelBtn": "취소",
+      "submitBtn": "제출",
+      "sentToast": "지원 요청이 접수되었습니다. 곧 연락드리겠습니다!",
+      "missingError": "먼저 문의 내용을 입력해 주세요."
     }
   },
   "SignupPage": {
@@ -2269,7 +2433,7 @@
     "titleJoin": "계정 만들고 참여하기",
     "title": "계정 만들기",
     "descJoin": "이메일을 인증한 뒤 초대를 수락해 팀에 참여하세요.",
-    "desc": "Royaal CRM을 시작하세요",
+    "desc": "ZenAiWa을 시작하세요",
     "fullNameLabel": "이름",
     "fullNamePlaceholder": "홍길동",
     "emailLabel": "이메일",
@@ -2396,6 +2560,51 @@
       "byModel": "모델별",
       "modelCalls": "{tokens} 토큰 · 호출 {count}회",
       "partialWindow": "일부 기간만 표시 중 — 사용량이 많아 최근 기록만 요약되었습니다."
+    },
+    "zenaiwa": {
+      "studioTitle": "AI 어시스턴트 & 프롬프트 스튜디오",
+      "studioBadge": "v2.5 활성",
+      "studioDesc": "AI API 키를 설정하고 모델을 선택하며 비즈니스 페르소나를 구성하고 실시간 테스트하세요.",
+      "byokNotice": "제로 마크업 토큰 정책(BYOK): 아래에 본인 API 키를 연결하세요. 키는 암호화되어 공급자에게 직접 전달됩니다.",
+      "selectProvider": "AI 엔진 제공업체 선택",
+      "providerTags": {
+        "gemini": "무료 등급",
+        "openai": "대화형",
+        "anthropic": "추론형",
+        "openai_compatible": "Custom / DeepSeek"
+      },
+      "testConnection": "연결 테스트",
+      "saveConfigBtn": "설정 저장",
+      "personaTitle": "비즈니스 페르소나 및 시스템 지침",
+      "personaQuickPresets": "빠른 페르소나 프리셋",
+      "personaCharCount": "{count}자",
+      "resetDefault": "기본값 복원",
+      "presets": {
+        "concierge": {
+          "label": "IT & 소프트웨어 컨시어지",
+          "prompt": "당신은 ZenAiWa AI 비즈니스 컨시어지입니다. 고객을 따뜻하게 맞이하고 WhatsApp 자동화 또는 CRM 요구사항을 파악하여 3문장 이내로 간결하게 답변하세요."
+        },
+        "support": {
+          "label": "24/7 고객 지원",
+          "prompt": "당신은 연중무휴 고객 지원 전문가입니다. 지식 기반 문서를 토대로 결제 및 설정 질문에 정확히 답하고 긴급 문제는 담당자에게 연결하세요."
+        },
+        "booking": {
+          "label": "예약 및 상담",
+          "prompt": "당신은 일정 조율 어시스턴트입니다. 예약 확정 전 원하는 서비스, 날짜, 시간대 및 연락처 정보를 명확히 확인하세요."
+        },
+        "lab": {
+          "label": "기술 & QA 문의",
+          "prompt": "당신은 기술 전문가입니다. 정확한 사양과 테스트 요구사항을 간결히 파악하고 다음 단계를 안내하세요."
+        }
+      },
+      "ragTitle": "RAG 지식 베이스",
+      "ragSourcesCount": "{count, plural, =0 {색인된 문서 없음} =1 {색인된 문서 1개} other {색인된 문서 #개}}",
+      "ragAddSource": "소스 추가",
+      "ragViewerTitle": "RAG 문서 뷰어",
+      "ragDocTitleLabel": "문서 제목",
+      "ragStatusLabel": "검색 모드",
+      "ragExtractedText": "문서 내용",
+      "ragViewBtn": "보기 / 편집"
     }
   },
   "Interactive": {
@@ -2451,7 +2660,7 @@
     }
   },
   "Metadata": {
-    "description": "Royaal CRM — WhatsApp 고객 관계 관리 솔루션."
+    "description": "ZenAiWa — WhatsApp CRM 및 AI 자동 응답 플랫폼."
   },
   "Currency": {
     "USD": "미국 달러",
@@ -2972,6 +3181,71 @@
       "submitFailed": "템플릿을 제출하지 못했습니다.",
       "metaApiStatus": "Meta API 오류: {status}",
       "syncFailed": "템플릿을 동기화하지 못했습니다"
+    }
+  },
+  "Plans": {
+    "partnerBadge": "공식 Meta 비즈니스 파트너 플랫폼",
+    "heroTitle": "ZenAiWa 워크스페이스 업그레이드",
+    "heroDesc": "Meta WhatsApp 대화 요금 마크업 제로. BYOK AI 연동과 투명한 요금제를 확인하세요.",
+    "monthlyLabel": "월간 결제",
+    "yearlyLabel": "연간",
+    "saveBadge": "25% 할인",
+    "historyBtn": "구독 내역 보기",
+    "popularBadge": "가장 인기 있음",
+    "perMonth": "/ 월",
+    "perMonthBilledYearly": "/ 월 (연간 청구)",
+    "currentPlanBtn": "현재 요금제",
+    "upgradeToBtn": "{plan}(으)로 업그레이드",
+    "historyTitle": "워크스페이스 요금제 및 청구 내역",
+    "historyDesc": "{workspace} 요금제 상태.",
+    "historyEmpty": "워크스페이스가 현재 등급으로 활성화되어 있습니다. 언제든지 업그레이드할 수 있습니다.",
+    "upgradeTitle": "요금제 업그레이드 요청",
+    "upgradeDesc": "{plan} ({price} {period}) 업그레이드 요청을 확인합니다.",
+    "upgradeNote": "결제 변경은 워크스페이스 소유자 또는 담당자를 통해 처리됩니다.",
+    "confirmUpgradeBtn": "요청 제출",
+    "upgradeToast": "{plan} 요금제 요청이 접수되었습니다!",
+    "tiers": {
+      "growth": {
+        "name": "Growth",
+        "desc": "성장하는 팀과 스타트업에 적합합니다.",
+        "priceMonthly": "$29",
+        "priceYearly": "$22",
+        "features": [
+          "WhatsApp Cloud API 번호 1개",
+          "월 2,500 WhatsApp 메시지",
+          "AI 자동 응답 봇 (Gemini / OpenAI)",
+          "공유 팀 받은편지함 및 리드 추적",
+          "대화형 버튼 및 빠른 답장"
+        ]
+      },
+      "pro": {
+        "name": "Pro",
+        "desc": "대량 메시징 및 자동화 플로우.",
+        "priceMonthly": "$59",
+        "priceYearly": "$44",
+        "features": [
+          "WhatsApp Cloud API 번호 3개",
+          "월 10,000 WhatsApp 메시지",
+          "무제한 AI 자동 응답 실행",
+          "브로드캐스트 캠페인 및 템플릿",
+          "자동화된 드립 시퀀스 및 플로우",
+          "비주얼 플로우 빌더 및 웹훅"
+        ]
+      },
+      "business": {
+        "name": "Business",
+        "desc": "전용 인프라 및 엔터프라이즈 규모.",
+        "priceMonthly": "$99",
+        "priceYearly": "$74",
+        "features": [
+          "무제한 WhatsApp 채널 및 번호",
+          "공식 Meta 인증 그린 틱 지원",
+          "무제한 메시지 및 최고 속도 제한",
+          "무제한 팀 좌석 및 공유 받은편지함",
+          "맞춤 AI 지식 베이스 및 RAG",
+          "전담 우선 WhatsApp 지원"
+        ]
+      }
     }
   }
 }

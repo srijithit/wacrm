@@ -15,7 +15,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { MessageSquare, CheckCircle, ArrowLeft } from "lucide-react";
+import { CheckCircle, ArrowLeft } from "lucide-react";
 
 export default function ForgotPasswordPage() {
   const t = useTranslations("ForgotPasswordPage");
@@ -86,15 +86,15 @@ export default function ForgotPasswordPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <Card className="w-full max-w-md border-border bg-card">
+      <Card className="w-full max-w-md rounded-[22px] border-border bg-card shadow-xs">
         <CardHeader className="items-center text-center">
-          <div className="mb-3 flex size-14 items-center justify-center overflow-hidden rounded-2xl bg-[#040214] shadow-md ring-1 ring-border">
+          <div className="mb-3 flex items-center justify-center rounded-[14px] border border-border bg-white px-4 py-2 shadow-xs">
             <Image
-              src="/logo-mark.png"
-              alt="Royaal CRM Logo"
-              width={56}
-              height={56}
-              className="size-full object-cover"
+              src="/zenaiwa-logo.png"
+              alt="ZenAiWa"
+              width={112}
+              height={28}
+              className="h-6 w-auto object-contain"
               priority
             />
           </div>

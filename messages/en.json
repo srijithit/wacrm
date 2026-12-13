@@ -4,8 +4,8 @@
     "titleWelcome": "Welcome back",
     "descAccept": "Sign in and we'll take you to the invitation.",
     "descWelcome": "Sign in to your account",
-    "signInTitle": "Sign in to Royaal CRM",
-    "signInSubtitle": "Enter your credentials to access your Royaal CRM workspace",
+    "signInTitle": "Sign in to ZenAiWa",
+    "signInSubtitle": "Enter your credentials to access your ZenAiWa workspace",
     "emailLabel": "Email",
     "emailOrUsernameLabel": "Email or Username",
     "emailPlaceholder": "you@example.com",
@@ -20,7 +20,7 @@
     "noAccount": "Don't have an account?",
     "createAccount": "Create account",
     "contactAdmin": "Need an account or new workspace? Contact your platform administrator",
-    "protectedBy": "Protected by Royaal CRM Enterprise Cloud • Enterprise Multi-Tenant Cloud Database",
+    "protectedBy": "Protected by ZenAiWa Enterprise Cloud • Enterprise Multi-Tenant Cloud Database",
     "platformBadge": "Commercial Multi-Tenant WhatsApp Platform",
     "heroTitle1": "Scale your business",
     "heroTitle2": "with AI Auto-Pilot.",
@@ -37,7 +37,7 @@
     "linkInvalid": "That link couldn’t be used to sign you in. If you were confirming your email, it may already be verified — just sign in below. For a password reset, request a new link and open it in the same browser you requested it from."
   },
   "Sidebar": {
-    "title": "Royaal CRM",
+    "title": "ZenAiWa",
     "primaryNav": "Primary",
     "dashboard": "Dashboard",
     "inbox": "Inbox",
@@ -63,10 +63,22 @@
     "menuTenants": "Tenants & Workspaces",
     "menuSettings": "Settings",
     "menuSignOut": "Sign out",
-    "signOutConfirmTitle": "Sign out?",
-    "signOutConfirmDesc": "Are you sure you want to sign out of your account?",
-    "signOutConfirmYes": "Yes, sign out",
-    "signOutConfirmNo": "No, cancel"
+    "signOutConfirmTitle": "Confirm Sign Out",
+    "signOutConfirmDesc": "Are you sure you want to sign out of your workspace?",
+    "signOutConfirmYes": "Sign Out",
+    "signOutConfirmNo": "Cancel",
+    "groupWorkspace": "WORKSPACE",
+    "groupAi": "AI",
+    "groupEngagement": "ENGAGEMENT",
+    "groupAccount": "ACCOUNT",
+    "whatsappInbox": "WhatsApp Inbox",
+    "aiAssistants": "AI Assistants",
+    "campaigns": "Campaigns",
+    "templates": "Templates",
+    "manage": "Manage",
+    "plans": "Plans",
+    "collapseSidebar": "Collapse sidebar",
+    "expandSidebar": "Expand sidebar"
   },
   "Header": {
     "dashboard": "Dashboard",
@@ -85,10 +97,20 @@
     "menuTenants": "Tenants & Workspaces",
     "menuSettings": "Settings",
     "menuSignOut": "Sign out",
-    "signOutConfirmTitle": "Sign out?",
-    "signOutConfirmDesc": "Are you sure you want to sign out of your account?",
-    "signOutConfirmYes": "Yes, sign out",
-    "signOutConfirmNo": "No, cancel"
+    "signOutConfirmTitle": "Confirm Sign Out",
+    "signOutConfirmDesc": "Are you sure you want to sign out of your workspace?",
+    "signOutConfirmYes": "Sign Out",
+    "signOutConfirmNo": "Cancel",
+    "home": "Home",
+    "workspace": "Workspace",
+    "integration": "Integration",
+    "metaCloudApi": "Meta Cloud API",
+    "ecommerceWp": "E-Commerce & WP",
+    "searchPlaceholder": "Search...",
+    "searchTitle": "Quick Navigation",
+    "subscriptionPlans": "Subscription & Plans",
+    "templates": "Templates",
+    "plans": "Plans"
   },
   "ModeToggle": {
     "switchMode": "Switch to {mode} mode"
@@ -355,6 +377,46 @@
         "hoursOnly": "{value} h",
         "days": "{value} d {remainder} h",
         "daysOnly": "{value} d"
+      },
+      "hero": {
+        "workspaceSubtitle": "Here's your {workspace} at a glance.",
+        "workspaceBadge": "Workspace overview",
+        "activeBadge": "Active workspace",
+        "setupNeededBadge": "Setup needed",
+        "managePlans": "Plans",
+        "periodWindow": "Period window",
+        "daysValue": "{count, plural, =1 {1 day} other {# days}}",
+        "replyTargetLabel": "Reply target",
+        "replyTargetMinutes": "{minutes} min",
+        "teammatesOnline": "{count, plural, =0 {0 online} =1 {1 online} other {# online}}",
+        "setupRingTitle": "Setup",
+        "winRateRingTitle": "Win rate",
+        "inboundMessagesLabel": "Inbound messages ({days}d)",
+        "aiRepliesLabel": "AI replies ({days}d)",
+        "openPipelineLabel": "Open pipeline deals",
+        "quickActionsTitle": "Quick actions",
+        "quickActionsSubtitle": "Common tasks and fast navigation",
+        "quickActions": {
+          "newCampaign": "New Campaign",
+          "contacts": "Contacts",
+          "templates": "Templates",
+          "aiAssistants": "AI Assistants",
+          "inbox": "Open Inbox"
+        },
+        "finishSetupTitle": "Finish setting up",
+        "finishSetupSubtitle": "A few steps to get the most out of ZenAiWa",
+        "donePill": "Done",
+        "sheetsStepTitle": "Google Sheets Storage (Leads Option)",
+        "sheetsStepDesc": "Connect a sheet link for fast lead backups and exports",
+        "sheetsAutoSync": "Auto-Sync",
+        "plansStepTitle": "Choose a plan",
+        "plansStepDesc": "Unlock higher limits, seats, and AI tools",
+        "learnTitle": "Learn & get help",
+        "learnSubtitle": "Documentation, guides, and workspace support",
+        "learnGuidesTitle": "WhatsApp & Template setup",
+        "learnGuidesDesc": "Configure Meta Cloud API and message approvals",
+        "learnSupportTitle": "Get help & access control",
+        "learnSupportDesc": "Manage workspace permissions and support access"
       }
     }
   },
@@ -378,7 +440,8 @@
       "clearAll": "Clear all",
       "noConversations": "No conversations found",
       "noMessagesYet": "No messages yet",
-      "unknown": "Unknown"
+      "unknown": "Unknown",
+      "title": "Your Inbox"
     },
     "messageThread": {
       "backToConversations": "Back to conversations",
@@ -467,7 +530,8 @@
         "document": "document",
         "audio": "audio"
       },
-      "uploadFailed": "Upload failed."
+      "uploadFailed": "Upload failed.",
+      "draftShort": "Draft with AI"
     },
     "bubble": {
       "photo": "Photo",
@@ -487,7 +551,8 @@
       "downloadFailed": "Couldn't download the attachment",
       "viewImage": "View image",
       "expandVideo": "Expand video",
-      "imageAlt": "Shared image"
+      "imageAlt": "Shared image",
+      "aiPilot": "AI Auto-Pilot"
     },
     "mediaViewer": {
       "counter": "{index} of {total}",
@@ -607,7 +672,34 @@
       "toastBulkDeleted": "{count} contacts deleted",
       "filterByTag": "Filter by {name}",
       "removeTagFilter": "Remove {name} filter",
-      "selectContact": "Select {name}"
+      "selectContact": "Select {name}",
+      "zenaiwa": {
+        "kpiLeads": "LEADS",
+        "kpiTags": "TAGS",
+        "kpiSelected": "ACTIVE FILTERS",
+        "live": "Live",
+        "synced": "Synced",
+        "smart": "Smart",
+        "heroSubtitle": "Manage leads with list, kanban, advanced filters and quick exports.",
+        "activeCount": "{count} Active",
+        "allLeadsTab": "All leads",
+        "taggedTab": "With tags",
+        "sheetsTitle": "Google Sheets Requirements Storage",
+        "sheetsSetupBadge": "Setup Storage Link",
+        "sheetsSavedBadge": "Saved Link",
+        "sheetsDesc": "Save a Google Apps Script Web App URL or sheet reference for quick lead backups & CSV exports.",
+        "sheetsPlaceholder": "Paste Google Apps Script Web App URL or Sheet URL...",
+        "sheetsSaveBtn": "Save Link",
+        "sheetsSavedToast": "Google Sheets link saved",
+        "exportCsvBtn": "Export CSV",
+        "exportEmptyToast": "No contacts on this page to export",
+        "listView": "List",
+        "kanbanView": "Kanban",
+        "openChatAction": "Open chat",
+        "channelCol": "Channel",
+        "whatsappBadge": "WHATSAPP",
+        "addTagChip": "+ Tag"
+      }
     },
     "form": {
       "addTitle": "Add Contact",
@@ -1130,6 +1222,23 @@
       "apiRequestFailed": "Broadcast API request failed",
       "noPhoneOnContact": "No phone number on contact",
       "unknownError": "Unknown error"
+    },
+    "zenaiwa": {
+      "breadcrumbHome": "Dashboard",
+      "breadcrumbCurrent": "Broadcasts",
+      "heroTitle": "Broadcasts & Mass Campaigns",
+      "heroSubtitle": "Send bulk messages to your contacts using approved Meta WhatsApp templates with audience segmentation and tracking.",
+      "refreshBtn": "Refresh",
+      "totalCampaigns": "TOTAL CAMPAIGNS",
+      "createdSuffix": "Created",
+      "deliveredRate": "DELIVERED RATE",
+      "readRate": "READ RATE",
+      "messagesCount": "{count} messages",
+      "openedCount": "{count} opened",
+      "searchPlaceholder": "Search by broadcast name or template...",
+      "filterAll": "All Broadcasts",
+      "viewAction": "View campaign",
+      "actionsCol": "Actions"
     }
   },
   "Automations": {
@@ -1375,6 +1484,22 @@
         "when": "when {subject}",
         "noUrl": "no url"
       }
+    },
+    "zenaiwa": {
+      "heroTitle": "Automations & Event Triggers",
+      "engineBadge": "WORKFLOW ENGINE",
+      "heroDesc": "Build event-driven multi-step WhatsApp funnels with wait steps, conditional branching, and agent handoffs.",
+      "totalExecutions": "TOTAL EXECUTIONS",
+      "activeWorkflows": "ACTIVE WORKFLOWS",
+      "blueprintsMetric": "BLUEPRINTS",
+      "searchPlaceholder": "Search automations or triggers...",
+      "filterAll": "All ({count})",
+      "filterActive": "Active ({count})",
+      "filterPaused": "Paused ({count})",
+      "blueprintsTitle": "Quick-Start Blueprints",
+      "oneClickBadge": "1-click deploy",
+      "readyBadge": "Blueprint",
+      "deployLink": "Deploy Template"
     }
   },
   "Flows": {
@@ -1870,6 +1995,28 @@
         "Marketing": "Marketing",
         "Utility": "Utility",
         "Authentication": "Authentication"
+      },
+      "zenaiwa": {
+        "countBadge": "{count} Templates Configured",
+        "heroTitle": "Auto-Reply & WhatsApp Message Templates",
+        "heroDesc": "Configure official Meta WhatsApp templates for customer outreach, broadcasts, and automated workflows.",
+        "actionsLabel": "Template Actions",
+        "syncMetaBtn": "Sync Meta",
+        "refreshBtn": "Refresh",
+        "createBtn": "Create Official Template",
+        "searchPlaceholder": "Search templates by name, language, or message content...",
+        "shownCount": "{count} shown",
+        "statusAll": "All",
+        "statusApproved": "Approved",
+        "statusInReview": "In Review",
+        "statusIssues": "Issues",
+        "catAll": "All Templates",
+        "varsBadge": "{count} VARS",
+        "keyPrefix": "key:",
+        "noMedia": "No header media",
+        "viewBtn": "View",
+        "previewTitle": "Template Preview",
+        "closeBtn": "Close"
       }
     },
     "roles": {
@@ -2258,6 +2405,23 @@
       "textPlaceholder": "The message text to insert",
       "cancel": "Cancel",
       "save": "Save"
+    },
+    "support": {
+      "cardTitle": "Support Access",
+      "cardDesc": "Dedicated workspace assistance and WhatsApp Cloud API support is available whenever you need help.",
+      "contactBtn": "Contact Support Team",
+      "modalTitle": "Contact Support Team",
+      "modalDesc": "Share your details and our team will reach out shortly.",
+      "nameLabel": "Name",
+      "namePlaceholder": "Enter your full name",
+      "phoneLabel": "Phone Number",
+      "phonePlaceholder": "+1 555 010 9988",
+      "queryLabel": "Query",
+      "queryPlaceholder": "Describe your question or issue...",
+      "cancelBtn": "Cancel",
+      "submitBtn": "Submit",
+      "sentToast": "Support request recorded. Our team will reach out shortly!",
+      "missingError": "Please describe your question or issue first."
     }
   },
   "SignupPage": {
@@ -2269,7 +2433,7 @@
     "titleJoin": "Create account & join",
     "title": "Create account",
     "descJoin": "Verify your email, then accept the invitation to join your team.",
-    "desc": "Get started with Royaal CRM",
+    "desc": "Get started with ZenAiWa",
     "fullNameLabel": "Full name",
     "fullNamePlaceholder": "John Doe",
     "emailLabel": "Email",
@@ -2396,6 +2560,51 @@
       "byModel": "By model",
       "modelCalls": "{tokens} tok · {count, plural, =1 {# call} other {# calls}}",
       "partialWindow": "Showing a partial window — usage is high enough that only the most recent records are summarized here."
+    },
+    "zenaiwa": {
+      "studioTitle": "AI Assistants & Prompt Studio",
+      "studioBadge": "v2.5 Live",
+      "studioDesc": "Configure your AI API keys, choose models, craft business personas, and test live replies.",
+      "byokNotice": "Zero-Markup AI Token Policy (BYOK): Connect your own API key below. Keys stay encrypted and call providers directly without token markups.",
+      "selectProvider": "Select AI Engine Provider",
+      "providerTags": {
+        "gemini": "Free Tier",
+        "openai": "Conversational",
+        "anthropic": "Reasoning",
+        "openai_compatible": "Custom / DeepSeek"
+      },
+      "testConnection": "Test Connection",
+      "saveConfigBtn": "Save Configuration",
+      "personaTitle": "Business Persona & System Instructions",
+      "personaQuickPresets": "QUICK PERSONA PRESETS",
+      "personaCharCount": "{count} characters",
+      "resetDefault": "Reset to Default",
+      "presets": {
+        "concierge": {
+          "label": "IT & Software Concierge",
+          "prompt": "You are ZenAiWa AI Business Concierge. Greet leads warmly, understand their WhatsApp automation or CRM needs, keep replies concise (under 3 sentences), and offer a discovery call."
+        },
+        "support": {
+          "label": "24/7 Customer Support",
+          "prompt": "You are a helpful 24/7 customer support specialist. Answer billing, setup, and troubleshooting questions accurately from the knowledge base, and hand off urgent issues gracefully."
+        },
+        "booking": {
+          "label": "Appointments & Consultations",
+          "prompt": "You are a scheduling assistant. Confirm the customer preferred service, date, time window, and contact details clearly before confirming an appointment."
+        },
+        "lab": {
+          "label": "Technical & Testing QA",
+          "prompt": "You are a technical specialist. Gather exact specifications, sample requirements, or test parameters concisely and summarize clear next steps."
+        }
+      },
+      "ragTitle": "RAG Knowledge Base",
+      "ragSourcesCount": "{count, plural, =0 {No indexed sources} =1 {1 indexed source} other {# indexed sources}}",
+      "ragAddSource": "Add Source",
+      "ragViewerTitle": "RAG Document Viewer",
+      "ragDocTitleLabel": "DOCUMENT TITLE",
+      "ragStatusLabel": "SEARCH MODE",
+      "ragExtractedText": "Document Content",
+      "ragViewBtn": "View / Edit"
     }
   },
   "Interactive": {
@@ -2451,7 +2660,7 @@
     }
   },
   "Metadata": {
-    "description": "Royaal CRM — Customer Relationship Management for WhatsApp."
+    "description": "ZenAiWa — WhatsApp CRM & AI Auto-Pilot Platform."
   },
   "Currency": {
     "USD": "US Dollar",
@@ -2972,6 +3181,71 @@
       "submitFailed": "Failed to submit template.",
       "metaApiStatus": "Meta API error: {status}",
       "syncFailed": "Failed to sync templates"
+    }
+  },
+  "Plans": {
+    "partnerBadge": "Official Meta Business Partner Platform",
+    "heroTitle": "Upgrade your ZenAiWa Workspace",
+    "heroDesc": "Zero markup on Meta WhatsApp conversation fees. Direct BYOK AI integration and predictable workspace tiers.",
+    "monthlyLabel": "Monthly Billing",
+    "yearlyLabel": "Yearly",
+    "saveBadge": "Save 25%",
+    "historyBtn": "View Subscription History",
+    "popularBadge": "MOST POPULAR",
+    "perMonth": "/ month",
+    "perMonthBilledYearly": "/ month billed yearly",
+    "currentPlanBtn": "Current Plan",
+    "upgradeToBtn": "Upgrade to {plan}",
+    "historyTitle": "Workspace Plan & Billing History",
+    "historyDesc": "Workspace tier status for {workspace}.",
+    "historyEmpty": "Your workspace is active on the current tier. Upgrade anytime for additional seats or messaging volume.",
+    "upgradeTitle": "Request Plan Upgrade",
+    "upgradeDesc": "Confirm upgrade interest for {plan} ({price} {period}).",
+    "upgradeNote": "Self-serve billing checkout is managed by your workspace owner or sales rep. Submit below to notify your admin.",
+    "confirmUpgradeBtn": "Submit Request",
+    "upgradeToast": "Plan request submitted for {plan}!",
+    "tiers": {
+      "growth": {
+        "name": "Growth",
+        "desc": "Ideal for growing teams & startups.",
+        "priceMonthly": "$29",
+        "priceYearly": "$22",
+        "features": [
+          "1 WhatsApp Cloud API Number",
+          "2,500 WhatsApp Messages / month",
+          "AI Auto-Pilot Bot (Gemini / OpenAI)",
+          "Shared Team Inbox & Lead Tracking",
+          "Interactive Buttons & Quick Replies"
+        ]
+      },
+      "pro": {
+        "name": "Pro",
+        "desc": "High volume messaging & automated flows.",
+        "priceMonthly": "$59",
+        "priceYearly": "$44",
+        "features": [
+          "3 WhatsApp Cloud API Numbers",
+          "10,000 WhatsApp Messages / month",
+          "Unlimited AI Auto-Pilot Runs",
+          "Broadcast Campaigns & Templates",
+          "Automated Drip Sequences & Flows",
+          "Visual Flow Builder & Webhooks"
+        ]
+      },
+      "business": {
+        "name": "Business",
+        "desc": "Dedicated infrastructure & enterprise scale.",
+        "priceMonthly": "$99",
+        "priceYearly": "$74",
+        "features": [
+          "Unlimited WhatsApp Channels & Numbers",
+          "Official Meta Verified Green Tick Support",
+          "Unlimited Messages & Highest Rate Limits",
+          "Unlimited Team Seats & Shared Inboxes",
+          "Custom AI Knowledge Base & RAG",
+          "Dedicated Priority WhatsApp Support"
+        ]
+      }
     }
   }
 }

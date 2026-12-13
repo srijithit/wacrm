@@ -45,29 +45,25 @@ export function SignOutConfirmDialog({
 
   return (
     <Dialog open={open} onOpenChange={(val) => !signingOut && onOpenChange(val)}>
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader>
-          <div className="flex items-start gap-3.5">
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-red-100 text-red-600 dark:bg-red-950/60 dark:text-red-400">
-              <LogOut className="size-5" />
-            </div>
-            <div className="space-y-1 text-left">
-              <DialogTitle className="text-base font-semibold text-foreground">
-                {title}
-              </DialogTitle>
-              <DialogDescription className="text-sm text-muted-foreground">
-                {description}
-              </DialogDescription>
-            </div>
+      <DialogContent className="rounded-[20px] border border-border bg-card p-8 shadow-[0_24px_56px_-12px_rgba(24,28,35,0.24)] sm:max-w-[440px]">
+        <DialogHeader className="items-center text-center">
+          <div className="mx-auto mb-2 flex size-12 items-center justify-center rounded-[12px] border border-[#ffdad6] bg-[#ffdad6]/50 text-[#ba1a1a] dark:border-red-900/60 dark:bg-red-950/50 dark:text-red-400">
+            <LogOut className="size-5" />
           </div>
+          <DialogTitle className="text-center text-[20px] font-bold tracking-[-0.2px] text-foreground">
+            {title}
+          </DialogTitle>
+          <DialogDescription className="text-center text-sm text-muted-foreground">
+            {description}
+          </DialogDescription>
         </DialogHeader>
-        <DialogFooter className="mt-4 flex flex-row items-center justify-end gap-2.5">
+        <DialogFooter className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-2">
           <Button
             type="button"
             variant="outline"
             disabled={signingOut}
             onClick={() => onOpenChange(false)}
-            className="h-9 rounded-lg px-4 text-sm font-medium"
+            className="h-11 rounded-[12px] border-border bg-card text-sm font-semibold text-foreground hover:bg-muted"
           >
             {cancelLabel}
           </Button>
@@ -76,7 +72,7 @@ export function SignOutConfirmDialog({
             variant="destructive"
             disabled={signingOut}
             onClick={handleConfirm}
-            className="h-9 rounded-lg bg-red-600 px-4 text-sm font-semibold text-white shadow-sm transition-all hover:bg-red-700 focus-visible:ring-2 focus-visible:ring-red-600/30"
+            className="h-11 rounded-[12px] bg-[#ba1a1a] text-sm font-semibold text-white shadow-xs transition-all hover:bg-[#991b1b] focus-visible:ring-2 focus-visible:ring-[#ba1a1a]/30"
           >
             {signingOut ? (
               <>

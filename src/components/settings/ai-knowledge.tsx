@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import { Loader2, Plus, Trash2, Pencil, RefreshCw, BookOpen } from 'lucide-react';
+import { Loader2, Plus, Trash2, Pencil, RefreshCw, BookOpen, Eye, FileText, Database } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -14,6 +14,13 @@ import {
   CardTitle,
   CardDescription,
 } from '@/components/ui/card';
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 import { useTranslations } from 'next-intl';
 
 interface DocSummary {
@@ -41,8 +48,10 @@ export function AiKnowledgeCard({
   const [content, setContent] = useState('');
   const [saving, setSaving] = useState(false);
   const [reindexing, setReindexing] = useState(false);
+  const [viewerMode, setViewerMode] = useState<'view' | 'edit'>('edit');
   const loadedAccountIdRef = useRef<string | null>(null);
   const t = useTranslations('Settings.aiKnowledge');
+  const tZen = useTranslations('Agents.zenaiwa');
 
   const fetchDocs = useCallback(async () => {
     setLoading(true);
@@ -66,11 +75,12 @@ export function AiKnowledgeCard({
 
   const openNew = () => {
     setEditing('new');
+    setViewerMode('edit');
     setTitle('');
     setContent('');
   };
 
-  const openEdit = async (id: string) => {
+  const openEdit = async (id: string, mode: 'view' | 'edit' = 'edit') => {
     try {
       const res = await fetch(`/api/ai/knowledge/${id}`);
       const data = await res.json();
@@ -79,6 +89,7 @@ export function AiKnowledgeCard({
         return;
       }
       setEditing(id);
+      setViewerMode(mode);
       setTitle(data.title ?? '');
       setContent(data.content ?? '');
     } catch {
@@ -177,16 +188,53 @@ export function AiKnowledgeCard({
   };
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-base">
-          <BookOpen className="h-4 w-4 text-primary" /> {t('title')}
-        </CardTitle>
-        <CardDescription>
-          {t('description', {
-            searchType: hasEmbeddingsKey ? t('semanticSearchOn') : t('keywordSearchOn')
-          })}
-        </CardDescription>
+    <Card className="rounded-[20px] border-border shadow-xs">
+      <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-3">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-accent text-primary">
+            <Database className="size-4" />
+          </span>
+          <div>
+            <CardTitle className="flex items-center gap-2 text-base font-bold">
+              {tZen('ragTitle')}
+            </CardTitle>
+            <CardDescription>
+              {tZen('ragSourcesCount', { count: docs.length })} ·{' '}
+              {t('description', {
+                searchType: hasEmbeddingsKey ? t('semanticSearchOn') : t('keywordSearchOn'),
+              })}
+            </CardDescription>
+          </div>
+        </div>
+        {canEdit && (
+          <div className="flex flex-wrap items-center gap-2">
+            {hasEmbeddingsKey && docs.length > 0 && (
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={reindex}
+                disabled={reindexing}
+                title={t('reindexTooltip')}
+                className="h-9 rounded-[12px] border-border"
+              >
+                {reindexing ? (
+                  <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <RefreshCw className="mr-1.5 h-3.5 w-3.5" />
+                )}
+                {t('reindex')}
+              </Button>
+            )}
+            <Button
+              size="sm"
+              onClick={openNew}
+              className="h-9 rounded-[12px] bg-[#0179ff] px-3.5 text-xs font-semibold text-white hover:bg-[#0179ff]/90"
+            >
+              <Plus className="mr-1.5 h-3.5 w-3.5" />
+              {tZen('ragAddSource')}
+            </Button>
+          </div>
+        )}
       </CardHeader>
       <CardContent className="space-y-4">
         {loading ? (
@@ -195,107 +243,167 @@ export function AiKnowledgeCard({
           </div>
         ) : (
           <>
-            {docs.length === 0 && editing === null && (
-              <p className="text-sm text-muted-foreground">
+            {docs.length === 0 && (
+              <p className="rounded-[14px] border border-dashed border-border bg-muted/20 px-4 py-6 text-center text-sm text-muted-foreground">
                 {t('noDocs')}
               </p>
             )}
 
             {docs.length > 0 && (
-              <ul className="divide-y divide-border rounded-md border border-border">
+              <ul className="space-y-2">
                 {docs.map((doc) => (
                   <li
                     key={doc.id}
-                    className="flex items-center justify-between gap-2 px-3 py-2"
+                    className="flex items-center justify-between gap-3 rounded-[14px] border border-border bg-[#fbfdfd] px-4 py-3 transition-colors hover:border-[#bde5dd] dark:bg-muted/30"
                   >
-                    <span className="min-w-0 truncate text-sm text-foreground">
-                      {doc.title}
-                    </span>
-                    {canEdit && (
-                      <span className="flex shrink-0 gap-1">
+                    <button
+                      type="button"
+                      onClick={() => void openEdit(doc.id, 'view')}
+                      className="flex min-w-0 flex-1 items-center gap-3 text-left"
+                    >
+                      <span className="flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-accent text-primary">
+                        <FileText className="size-4" />
+                      </span>
+                      <span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">
+                        {doc.title}
+                      </span>
+                      <span className="hidden rounded-full bg-muted px-2.5 py-0.5 text-[10px] font-medium text-muted-foreground sm:inline-flex">
+                        {hasEmbeddingsKey ? t('semanticSearchOn') : t('keywordSearchOn')}
+                      </span>
+                    </button>
+                    <span className="flex shrink-0 items-center gap-1">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="h-8 w-8 rounded-lg p-0 text-muted-foreground hover:text-foreground"
+                        onClick={() => void openEdit(doc.id, 'view')}
+                        title={tZen('ragViewBtn')}
+                      >
+                        <Eye className="h-4 w-4" />
+                      </Button>
+                      {canEdit && (
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="h-8 w-8 p-0"
-                          onClick={() => void openEdit(doc.id)}
-                          title={t('editDoc')}
-                        >
-                          <Pencil className="h-4 w-4" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="h-8 w-8 p-0 text-destructive hover:text-destructive"
+                          className="h-8 w-8 rounded-lg p-0 text-destructive hover:text-destructive"
                           onClick={() => void remove(doc.id)}
                           title={t('deleteDoc')}
                         >
                           <Trash2 className="h-4 w-4" />
                         </Button>
-                      </span>
-                    )}
+                      )}
+                    </span>
                   </li>
                 ))}
               </ul>
             )}
 
-            {editing !== null ? (
-              <div className="space-y-3 rounded-md border border-border p-3">
-                <div className="space-y-2">
-                  <Label htmlFor="kb-title">{t('editDocTitle')}</Label>
-                  <Input
-                    id="kb-title"
-                    value={title}
-                    onChange={(e) => setTitle(e.target.value)}
-                    placeholder={t('editDocTitlePlaceholder')}
-                    disabled={saving}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="kb-content">{t('editDocContent')}</Label>
-                  <Textarea
-                    id="kb-content"
-                    value={content}
-                    onChange={(e) => setContent(e.target.value)}
-                    placeholder={t('editDocContentPlaceholder')}
-                    rows={8}
-                    disabled={saving}
-                  />
-                </div>
-                <div className="flex justify-end gap-2">
-                  <Button variant="ghost" onClick={cancelEdit} disabled={saving}>
-                    {t('cancel')}
-                  </Button>
-                  <Button onClick={save} disabled={saving}>
-                    {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                    {t('saveDoc')}
-                  </Button>
-                </div>
-              </div>
-            ) : (
-              canEdit && (
-                <div className="flex items-center justify-between">
-                  <Button variant="outline" size="sm" onClick={openNew}>
-                    <Plus className="mr-2 h-4 w-4" /> {t('addDoc')}
-                  </Button>
-                  {hasEmbeddingsKey && docs.length > 0 && (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={reindex}
-                      disabled={reindexing}
-                      title={t('reindexTooltip')}
-                    >
-                      {reindexing ? (
-                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                      ) : (
-                        <RefreshCw className="mr-2 h-4 w-4" />
+            <Dialog
+              open={editing !== null}
+              onOpenChange={(open) => {
+                if (!open) cancelEdit();
+              }}
+            >
+              <DialogContent className="border-border bg-card sm:max-w-2xl">
+                <DialogHeader>
+                  <DialogTitle className="flex items-center gap-2.5">
+                    <span className="flex size-8 items-center justify-center rounded-[10px] bg-primary text-primary-foreground">
+                      <BookOpen className="size-4" />
+                    </span>
+                    <span>
+                      {editing === 'new' ? t('addDoc') : tZen('ragViewerTitle')}
+                    </span>
+                  </DialogTitle>
+                </DialogHeader>
+
+                {editing !== 'new' && viewerMode === 'view' ? (
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-1 gap-3 rounded-[14px] border border-border bg-[#fbfdfd] p-4 sm:grid-cols-2 dark:bg-muted/30">
+                      <div>
+                        <p className="text-[10px] font-bold tracking-[0.7px] text-muted-foreground uppercase">
+                          {tZen('ragDocTitleLabel')}
+                        </p>
+                        <p className="mt-1 text-sm font-semibold text-foreground">{title}</p>
+                      </div>
+                      <div>
+                        <p className="text-[10px] font-bold tracking-[0.7px] text-muted-foreground uppercase">
+                          {tZen('ragStatusLabel')}
+                        </p>
+                        <span className="mt-1 inline-flex items-center rounded-full border border-[#bde5dd] bg-accent px-2.5 py-0.5 text-[11px] font-semibold text-primary">
+                          {hasEmbeddingsKey ? t('semanticSearchOn') : t('keywordSearchOn')}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between">
+                        <p className="text-xs font-semibold text-foreground">
+                          {tZen('ragExtractedText')}
+                        </p>
+                        {canEdit && (
+                          <Button
+                            size="sm"
+                            onClick={() => setViewerMode('edit')}
+                            className="h-8 rounded-[10px] bg-[#0179ff] px-3 text-xs font-semibold text-white hover:bg-[#0179ff]/90"
+                          >
+                            <Pencil className="mr-1.5 size-3.5" />
+                            {t('editDoc')}
+                          </Button>
+                        )}
+                      </div>
+                      <div className="max-h-[340px] overflow-y-auto rounded-[14px] border border-border bg-[#fbfdfd] p-4 text-sm leading-relaxed whitespace-pre-wrap text-foreground dark:bg-muted/30">
+                        {content}
+                      </div>
+                    </div>
+                    <DialogFooter>
+                      <Button variant="outline" onClick={cancelEdit} className="rounded-[12px]">
+                        {t('cancel')}
+                      </Button>
+                    </DialogFooter>
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="kb-title">{t('editDocTitle')}</Label>
+                      <Input
+                        id="kb-title"
+                        value={title}
+                        onChange={(e) => setTitle(e.target.value)}
+                        placeholder={t('editDocTitlePlaceholder')}
+                        disabled={saving || !canEdit}
+                        className="rounded-[12px]"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="kb-content">{t('editDocContent')}</Label>
+                      <Textarea
+                        id="kb-content"
+                        value={content}
+                        onChange={(e) => setContent(e.target.value)}
+                        placeholder={t('editDocContentPlaceholder')}
+                        rows={10}
+                        disabled={saving || !canEdit}
+                        className="rounded-[14px] font-mono text-xs leading-relaxed"
+                      />
+                    </div>
+                    <DialogFooter>
+                      <Button variant="outline" onClick={cancelEdit} disabled={saving} className="rounded-[12px]">
+                        {t('cancel')}
+                      </Button>
+                      {canEdit && (
+                        <Button
+                          onClick={save}
+                          disabled={saving}
+                          className="rounded-[12px] bg-primary font-semibold text-primary-foreground hover:bg-primary/90"
+                        >
+                          {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                          {t('saveDoc')}
+                        </Button>
                       )}
-                      {t('reindex')}
-                    </Button>
-                  )}
-                </div>
-              )
-            )}
+                    </DialogFooter>
+                  </div>
+                )}
+              </DialogContent>
+            </Dialog>
           </>
         )}
       </CardContent>
